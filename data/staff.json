@@ -1,0 +1,42 @@
+[
+  {
+    "user_id": "manager",
+    "name": "Store Manager",
+    "role": "manager",
+    "counter": null,
+    "pin": {
+      "salt": "8aef704cad4bd35c8dcd25eab1727cd3",
+      "hash": "52c597cba66394029476c339634658ab70eaca5a81537170b39ecd2e138e0d09"
+    }
+  },
+  {
+    "user_id": "counter1",
+    "name": "Counter 1",
+    "role": "counter",
+    "counter": 1,
+    "pin": {
+      "salt": "5e342a3f5db9a49a04f7ff91327be76a",
+      "hash": "a801d6e4b617b17e6ac78f20eb2b54fdd175761ae0fcecbdc2d6d19c128837d5"
+    }
+  },
+  {
+    "user_id": "counter2",
+    "name": "Counter 2",
+    "role": "counter",
+    "counter": 2,
+    "pin": {
+      "salt": "39e42c4539491b4a6bcff3646c1bb941",
+      "hash": "0f0c9362fb5548bd258f65ed83ea97f812f7aa64ccfa3cdb4b9e0aa0869e410e"
+    }
+  },
+  {
+    "user_id": "counter3",
+    "name": "Counter 3",
+    "role": "counter",
+    "counter": 3,
+    "pin": {
+      "salt": "f04ff65f8c6317c666a65579f7313ee3",
+      "hash": "2d0748842356c8a5ba011f7377e7a5b363287449d2ca458ca66383cdfcaca3ef"
+    }
+  }
+]

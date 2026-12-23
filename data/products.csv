@@ -1,0 +1,10 @@
+product_id,name,category,price,quantity
+P101,Notebook,Stationery,50.00,25
+P102,Ballpoint Pen,Stationery,12.50,14
+P103,Desk Organizer,Stationery,180.00,9
+P104,USB-C Cable,Electronics,249.00,6
+P105,Wireless Mouse,Electronics,799.00,5
+P106,LED Desk Lamp,Electronics,1299.00,12
+P107,Water Bottle,Home,349.00,7
+P108,Storage Basket,Home,499.00,15
+P5050,earphones,Electronics,1992.00,20

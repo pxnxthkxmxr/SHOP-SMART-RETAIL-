@@ -1,0 +1,47 @@
+================================================================
+SHOPSMART / PESU MART INVENTORY & SALES SUMMARY REPORT
+Generated At: 2026-12-23 15:16:29
+================================================================
+
+SALES OVERVIEW
+----------------------------------------------------------------
+Total Bills           : 2
+Total Units Sold      : 7
+Gross Subtotal        : 1041.50
+Total Discount        : 52.08
+Total Tax             : 178.10
+Total Revenue (Net)   : 1167.52
+Gross Item Revenue    : 1041.50
+Average Bill Value    : 583.76
+
+HIGHEST-REVENUE PRODUCT (BY ITEM LINE TOTAL)
+----------------------------------------------------------------
+  Wireless Mouse (P105) - Item Revenue: 799.00, Qty Sold: 1
+
+TOP 3 PRODUCTS (BY QUANTITY SOLD)
+----------------------------------------------------------------
+  1. Ballpoint Pen (P102) - Qty: 5, Item Revenue: 62.50
+  2. Wireless Mouse (P105) - Qty: 1, Item Revenue: 799.00
+  3. Desk Organizer (P103) - Qty: 1, Item Revenue: 180.00
+
+CATEGORY-WISE SALES (PRE-DISCOUNT/PRE-TAX ITEM TOTALS)
+----------------------------------------------------------------
+  - Electronics: Units Sold: 1, Item Revenue: 799.00 (76.72%)
+  - Stationery: Units Sold: 6, Item Revenue: 242.50 (23.28%)
+
+DAILY SALES BREAKDOWN
+----------------------------------------------------------------
+  - 2026-12-23: Bills: 2, Units: 7, Revenue (Net): 1167.52
+
+INVENTORY OVERVIEW
+----------------------------------------------------------------
+Total Products        : 10
+Total Stock Units     : 159
+Total Inventory Value : 86554.06
+Low Stock (<10)       : 3
+Low-Stock Items:
+  - Wireless Mouse (P105) [Electronics]: 5 left
+  - Water Bottle (P107) [Home]: 7 left
+  - Desk Organizer (P103) [Stationery]: 9 left
+
+================================================================
