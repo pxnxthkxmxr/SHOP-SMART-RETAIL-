@@ -1,0 +1,46 @@
+================================================================
+SHOPSMART INVENTORY & SALES SUMMARY REPORT
+Generated At: 2026-12-23 14:16:35
+================================================================
+
+SALES OVERVIEW
+----------------------------------------------------------------
+Total Bills           : 1
+Total Units Sold      : 3
+Gross Subtotal        : 349.00
+Total Discount        : 17.45
+Total Tax             : 59.68
+Total Revenue (Net)   : 391.23
+Gross Item Revenue    : 349.00
+Average Bill Value    : 391.23
+
+HIGHEST-REVENUE PRODUCT (BY ITEM LINE TOTAL)
+----------------------------------------------------------------
+  USB-C Cable (P104) - Item Revenue: 249.00, Qty Sold: 1
+
+TOP 3 PRODUCTS (BY QUANTITY SOLD)
+----------------------------------------------------------------
+  1. Notebook (P101) - Qty: 2, Item Revenue: 100.00
+  2. USB-C Cable (P104) - Qty: 1, Item Revenue: 249.00
+
+CATEGORY-WISE SALES (PRE-DISCOUNT/PRE-TAX ITEM TOTALS)
+----------------------------------------------------------------
+  - Electronics: Units Sold: 1, Item Revenue: 249.00 (71.35%)
+  - Stationery: Units Sold: 2, Item Revenue: 100.00 (28.65%)
+
+DAILY SALES BREAKDOWN
+----------------------------------------------------------------
+  - 2026-12-23: Bills: 1, Units: 3, Revenue (Net): 391.23
+
+INVENTORY OVERVIEW
+----------------------------------------------------------------
+Total Products        : 8
+Total Stock Units     : 98
+Total Inventory Value : 37593.00
+Low Stock (<10)       : 3
+Low-Stock Items:
+  - Wireless Mouse (P105) [Electronics]: 6 left
+  - Water Bottle (P107) [Home]: 7 left
+  - Ballpoint Pen (P102) [Stationery]: 8 left
+
+================================================================
