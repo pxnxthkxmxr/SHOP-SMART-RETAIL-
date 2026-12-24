@@ -29,7 +29,7 @@ manager):
 
 | Account | PIN |
 | --- | ---: |
-| Store Manager | `6428` |
+| Store Manager | `0001` |
 | Counter 1 | `1001` |
 | Counter 2 | `1002` |
 | Counter 3 | `1003` |
