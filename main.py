@@ -124,7 +124,7 @@ def main():
                     "price": _number("Price: ", float),
                     "quantity": _number("Quantity: ", int),
                 }
-                inventory.add_product(products, product)
+                inventory.add_product(products, product) #Add product generator
                 _save_products(products)
                 print("Product added.")
             elif choice == "3":
@@ -145,19 +145,19 @@ def main():
             elif choice == "7":
                 _checkout(products, sales_history)
             elif choice == "8":
-                print(analytics.get_top_products(sales_history, limit=3))
+                print(analytics.get_top_products(sales_history, limit=3)) #Top products generator
             elif choice == "9":
-                print(analytics.calculate_analytics(sales_history, products))
+                print(analytics.calculate_analytics(sales_history, products)) #Analytics generator
             elif choice == "10":
                 report_date = _date_input()
-                report = analytics.generate_daily_report(sales_history, report_date, products)
+                report = analytics.generate_daily_report(sales_history, report_date, products)  #Daily report generator
                 destination = REPORTS_DIR / f"daily-{report_date}.txt"
                 destination.write_text(analytics.format_daily_report(report) + "\n", encoding="utf-8")
                 print(analytics.format_daily_report(report))
                 print(f"Daily report saved to {destination}")
             elif choice == "11":
                 destination = REPORTS_DIR / "summary.txt"
-                analytics.write_summary_report(products, sales_history, destination)
+                analytics.write_summary_report(products, sales_history, destination) #Summary report generator
                 print(f"Summary report written to {destination}")
         except ValueError as exc:
             print(f"Invalid input: {exc}")

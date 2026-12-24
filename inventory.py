@@ -3,21 +3,62 @@
 from __future__ import annotations
 
 import csv
+from contextlib import contextmanager
 import math
 import os
 import tempfile
+from threading import RLock, local
 from pathlib import Path
+
+try:
+    import fcntl
+except ImportError:  # pragma: no cover - Windows has no fcntl module.
+    fcntl = None
 
 BASE_DIR = Path(__file__).resolve().parent
 PRODUCTS_FILE = BASE_DIR / "data" / "products.csv"
 FIELDS = ("product_id", "name", "category", "price", "quantity")
+_PROCESS_LOCK = RLock()
+_LOCK_STATE = local()
 
 
 def _path(path=None) -> Path:
     return Path(path) if path is not None else PRODUCTS_FILE
 
 
+@contextmanager
+def data_lock():
+    """Serialize ShopSmart data changes across threads and POSIX processes."""
+    with _PROCESS_LOCK:
+        depth = getattr(_LOCK_STATE, "depth", 0)
+        if depth:
+            _LOCK_STATE.depth = depth + 1
+            try:
+                yield
+            finally:
+                _LOCK_STATE.depth -= 1
+            return
+
+        lock_path = _path().parent / ".shopsmart.lock"
+        lock_path.parent.mkdir(parents=True, exist_ok=True)
+        with lock_path.open("a+b") as lock_file:
+            if fcntl is not None:
+                fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+            _LOCK_STATE.depth = 1
+            try:
+                yield
+            finally:
+                _LOCK_STATE.depth = 0
+                if fcntl is not None:
+                    fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+
+
 def load_products(path=None) -> list[dict]:
+    with data_lock():
+        return _load_products_unlocked(path)
+
+
+def _load_products_unlocked(path=None) -> list[dict]:
     """Load and validate product rows; create an empty CSV if it is missing."""
     source = _path(path)
     source.parent.mkdir(parents=True, exist_ok=True)
@@ -52,6 +93,11 @@ def load_products(path=None) -> list[dict]:
 
 
 def save_products(products: list[dict], path=None) -> None:
+    with data_lock():
+        _save_products_unlocked(products, path)
+
+
+def _save_products_unlocked(products: list[dict], path=None) -> None:
     """Atomically save product dictionaries using the shared CSV schema."""
     destination = _path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -93,11 +139,20 @@ def _validate_product(product: dict) -> None:
 
 
 def add_product(products: list[dict], product: dict) -> dict:
-    _validate_product(product)
-    if any(p["product_id"].casefold() == product["product_id"].casefold() for p in products):
-        raise ValueError(f"Product ID {product['product_id']!r} already exists.")
-    category_match = next((p["category"] for p in products if p["category"].casefold() == product["category"].strip().casefold()), None)
-    clean = {**product, "category": category_match or product["category"].strip(), "price": round(float(product["price"]), 2)}
+    if not isinstance(product, dict):
+        raise ValueError("Product must be a dictionary.")
+    clean = {
+        **product,
+        "product_id": product.get("product_id", "").strip() if isinstance(product.get("product_id"), str) else product.get("product_id"),
+        "name": product.get("name", "").strip() if isinstance(product.get("name"), str) else product.get("name"),
+        "category": product.get("category", "").strip() if isinstance(product.get("category"), str) else product.get("category"),
+    }
+    _validate_product(clean)
+    if any(p["product_id"].strip().casefold() == clean["product_id"].casefold() for p in products):
+        raise ValueError(f"Product ID {clean['product_id']!r} already exists.")
+    category_match = next((p["category"].strip() for p in products if p["category"].strip().casefold() == clean["category"].casefold()), None)
+    clean["category"] = category_match or clean["category"]
+    clean["price"] = round(float(clean["price"]), 2)
     products.append(clean)
     return clean
 
@@ -111,14 +166,20 @@ def update_product(products: list[dict], product_id: str, price=None, quantity=N
     product = next((p for p in products if p["product_id"] == product_id), None)
     if product is None:
         raise ValueError(f"Unknown product ID: {product_id}")
+    clean_price = None
+    clean_quantity = None
     if price is not None:
-        if isinstance(price, bool) or not isinstance(price, (int, float)) or price < 0:
+        if isinstance(price, bool) or not isinstance(price, (int, float)) or not math.isfinite(price) or price < 0:
             raise ValueError("Price must be a non-negative number.")
-        product["price"] = round(float(price), 2)
+        clean_price = round(float(price), 2)
     if quantity is not None:
         if isinstance(quantity, bool) or not isinstance(quantity, int) or quantity < 0:
             raise ValueError("Quantity must be a non-negative integer.")
-        product["quantity"] = quantity
+        clean_quantity = quantity
+    if clean_price is not None:
+        product["price"] = clean_price
+    if clean_quantity is not None:
+        product["quantity"] = clean_quantity
     return product
 
 

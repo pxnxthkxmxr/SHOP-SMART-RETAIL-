@@ -17,11 +17,11 @@ import inventory
 import sales
 
 APP_DIR = Path(__file__).resolve().parent
-_LOCAL_FRONTEND = APP_DIR / "stitch_shopsmart_retail_management_app" / "shopsmart_dashboard" / "code.html"
-FRONTEND = _LOCAL_FRONTEND if _LOCAL_FRONTEND.exists() else APP_DIR.parent / "stitch_shopsmart_retail_management_app" / "shopsmart_dashboard" / "code.html"
+FRONTEND = APP_DIR / "code.html"
 HOST, PORT = "127.0.0.1", 8000
 STAFF_FILE = APP_DIR / "data" / "staff.json"
 SALE_OWNERS_FILE = APP_DIR / "data" / "sale_owners.json"
+SALE_REQUESTS_FILE = APP_DIR / "data" / "sale_requests.json"
 SESSIONS: dict[str, tuple[str, datetime]] = {}
 PIN_ITERATIONS = 180_000
 SALES_LOCK = Lock()
@@ -62,29 +62,56 @@ def _sale_owners() -> dict[str, str]:
 def _store_sale_owner(bill_number: str, user_id: str) -> None:
     owners = _sale_owners()
     owners[bill_number] = user_id
-    temp = SALE_OWNERS_FILE.with_suffix(".tmp")
-    temp.write_text(json.dumps(owners, indent=2), encoding="utf-8")
-    temp.replace(SALE_OWNERS_FILE)
+    sales._atomic_write_bytes(SALE_OWNERS_FILE, json.dumps(owners, indent=2).encode("utf-8"))
+
+
+def _sale_requests() -> dict:
+    if not SALE_REQUESTS_FILE.exists():
+        return {}
+    value = json.loads(SALE_REQUESTS_FILE.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError(f"{SALE_REQUESTS_FILE} must contain a JSON object.")
+    return value
+
+
+def _store_sale_request(request_id: str, bill_number: str, user_id: str) -> None:
+    records = _sale_requests()
+    records[request_id] = {"bill_number": bill_number, "user_id": user_id}
+    sales._atomic_write_bytes(SALE_REQUESTS_FILE, json.dumps(records, indent=2).encode("utf-8"))
+
+
+def _rollback_checkout(snapshots: dict[Path, bytes | None], bill_number: str) -> None:
+    failures = []
+    for path, snapshot in snapshots.items():
+        try:
+            sales._restore_file_snapshot(path, snapshot, bill_number)
+        except sales.SalesRollbackError as exc:
+            failures.append(str(exc))
+    if failures:
+        raise sales.SalesRollbackError("; ".join(failures))
 
 
 def _reset_sales_history() -> None:
-    """Clear sales and ownership together, restoring files if either write fails."""
+    """Clear sales, ownership, and replay records, restoring all files on failure."""
     old_sales = sales.load_sales()
-    old_owners = SALE_OWNERS_FILE.read_bytes() if SALE_OWNERS_FILE.exists() else None
+    snapshots = {
+        SALE_OWNERS_FILE: SALE_OWNERS_FILE.read_bytes() if SALE_OWNERS_FILE.exists() else None,
+        SALE_REQUESTS_FILE: SALE_REQUESTS_FILE.read_bytes() if SALE_REQUESTS_FILE.exists() else None,
+    }
     try:
         sales.save_sales([])
-        temp = SALE_OWNERS_FILE.with_suffix(".tmp")
-        temp.write_text("{}\n", encoding="utf-8")
-        temp.replace(SALE_OWNERS_FILE)
-    except OSError:
+        sales._atomic_write_bytes(SALE_OWNERS_FILE, b"{}\n")
+        sales._atomic_write_bytes(SALE_REQUESTS_FILE, b"{}\n")
+    except OSError as reset_error:
         try:
             sales.save_sales(old_sales)
-            if old_owners is None:
-                SALE_OWNERS_FILE.unlink(missing_ok=True)
-            else:
-                SALE_OWNERS_FILE.write_bytes(old_owners)
-        finally:
-            raise
+            for path, snapshot in snapshots.items():
+                sales._restore_file_snapshot(path, snapshot, "history reset")
+        except OSError as rollback_error:
+            raise sales.SalesRollbackError(
+                f"Sales history reset failed and rollback could not restore data: {rollback_error}"
+            ) from reset_error
+        raise
 
 
 def _receipt_with_counter(bill: dict, counter_name: str) -> str:
@@ -137,7 +164,10 @@ class ShopSmartHandler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", "0"))
         if length > 1_000_000:
             raise ValueError("Request body is too large.")
-        return json.loads(self.rfile.read(length) or b"{}")
+        payload = json.loads(self.rfile.read(length) or b"{}")
+        if not isinstance(payload, dict):
+            raise ValueError("Request body must be a JSON object.")
+        return payload
 
     def _state(self, user=None):
         products = inventory.load_products()
@@ -292,43 +322,100 @@ class ShopSmartHandler(BaseHTTPRequestHandler):
                 if user["role"] != "manager":
                     self._json(403, {"error": "Manager access required."})
                     return
-                records = _staff()
-                target = next((u for u in records if u["user_id"] == payload.get("user_id")), None)
-                pin = str(payload.get("pin", ""))
-                if not target or not pin.isdigit() or len(pin) != 4:
-                    self._json(400, {"error": "Choose an account and enter a new four-digit PIN."})
-                    return
-                target["pin"] = _pin_record(pin)
-                STAFF_FILE.write_text(json.dumps(records, indent=2), encoding="utf-8")
+                with inventory.data_lock():
+                    records = _staff()
+                    target = next((u for u in records if u["user_id"] == payload.get("user_id")), None)
+                    pin = str(payload.get("pin", ""))
+                    if not target or not pin.isdigit() or len(pin) != 4:
+                        self._json(400, {"error": "Choose an account and enter a new four-digit PIN."})
+                        return
+                    target["pin"] = _pin_record(pin)
+                    temp = STAFF_FILE.with_suffix(".tmp")
+                    temp.write_text(json.dumps(records, indent=2), encoding="utf-8")
+                    temp.replace(STAFF_FILE)
                 self._json(200, {"ok": True})
                 return
             if self.path == "/api/sales":
+                request_id = self.headers.get("Idempotency-Key", "").strip()
+                if len(request_id) > 200:
+                    self._json(400, {"error": "Idempotency-Key is too long."})
+                    return
                 with SALES_LOCK:
-                    products = inventory.load_products()
-                    customer = payload.get("customer", {})
-                    cart = sales.create_cart(products, payload.get("items", []))
-                    details = sales.calculate_bill(cart, sales.DISCOUNT_RATE, sales.TAX_RATE)
-                    bill = sales.complete_sale(products, customer, cart, details)
-                    _store_sale_owner(bill["bill_number"], user["user_id"])
+                    with inventory.data_lock():
+                        requests = _sale_requests() if request_id else {}
+                        prior = requests.get(request_id) if request_id else None
+                        if prior:
+                            if prior.get("user_id") != user["user_id"]:
+                                self._json(409, {"error": "This checkout key belongs to another account."})
+                                return
+                            bill = next((row for row in sales.load_sales()
+                                         if row["bill_number"] == prior.get("bill_number")), None)
+                            if bill is None:
+                                self._json(409, {"error": "The saved checkout result is unavailable; contact the manager."})
+                                return
+                            self._json(200, {
+                                "bill": bill,
+                                "counter": user["name"],
+                                "receipt": _receipt_with_counter(bill, user["name"]),
+                            })
+                            return
+
+                        snapshots = {
+                            inventory.PRODUCTS_FILE: inventory.PRODUCTS_FILE.read_bytes(),
+                            sales.SALES_FILE: sales.SALES_FILE.read_bytes() if sales.SALES_FILE.exists() else None,
+                            SALE_OWNERS_FILE: SALE_OWNERS_FILE.read_bytes() if SALE_OWNERS_FILE.exists() else None,
+                            SALE_REQUESTS_FILE: SALE_REQUESTS_FILE.read_bytes() if SALE_REQUESTS_FILE.exists() else None,
+                        }
+                        products = inventory.load_products()
+                        customer = payload.get("customer", {})
+                        cart = sales.create_cart(products, payload.get("items", []))
+                        details = sales.calculate_bill(cart, sales.DISCOUNT_RATE, sales.TAX_RATE)
+                        bill = sales.complete_sale(products, customer, cart, details)
+                        try:
+                            _store_sale_owner(bill["bill_number"], user["user_id"])
+                            if request_id:
+                                _store_sale_request(request_id, bill["bill_number"], user["user_id"])
+                        except OSError as persist_error:
+                            try:
+                                _rollback_checkout(snapshots, bill["bill_number"])
+                            except sales.SalesRollbackError as rollback_error:
+                                raise rollback_error from persist_error
+                            raise OSError(f"Checkout attribution failed; sale {bill['bill_number']} was rolled back: {persist_error}") from persist_error
                 self._json(201, {"bill": bill, "counter": user["name"], "receipt": _receipt_with_counter(bill, user["name"])})
-            elif self.path == "/api/products":
+            elif urlparse(self.path).path == "/api/products":
                 if user["role"] != "manager":
                     self._json(403, {"error": "Counters can view inventory but only the manager can add products."})
                     return
-                products = inventory.load_products()
-                product = inventory.add_product(products, payload)
-                inventory.save_products(products)
+                with inventory.data_lock():
+                    products = inventory.load_products()
+                    product = inventory.add_product(products, payload)
+                    inventory.save_products(products)
                 self._json(201, {"product": product})
-            elif self.path.startswith("/api/products/"):
+            elif urlparse(self.path).path.startswith("/api/products/"):
                 if user["role"] != "manager":
                     self._json(403, {"error": "Counters can view inventory but only the manager can update products."})
                     return
-                product_id = unquote(self.path.rsplit("/", 1)[-1])
-                products = inventory.load_products()
-                product = inventory.update_product(
-                    products, product_id, price=payload.get("price"), quantity=payload.get("quantity")
-                )
-                inventory.save_products(products)
+                parsed = urlparse(self.path)
+                product_id = unquote(parsed.path.rsplit("/", 1)[-1])
+                with inventory.data_lock():
+                    products = inventory.load_products()
+                    product = next((p for p in products if p["product_id"] == product_id), None)
+                    restock = parse_qs(parsed.query).get("restock", [])
+                    if restock:
+                        try:
+                            increment = int(restock[0])
+                        except ValueError as exc:
+                            raise ValueError("Restock amount must be a positive integer.") from exc
+                        if increment <= 0:
+                            raise ValueError("Restock amount must be a positive integer.")
+                        if product is None:
+                            raise ValueError(f"Unknown product ID: {product_id}")
+                        product = inventory.update_product(products, product_id, quantity=product["quantity"] + increment)
+                    else:
+                        product = inventory.update_product(
+                            products, product_id, price=payload.get("price"), quantity=payload.get("quantity")
+                        )
+                    inventory.save_products(products)
                 self._json(200, {"product": product})
             else:
                 self._json(404, {"error": "Not found."})
@@ -344,15 +431,18 @@ class ShopSmartHandler(BaseHTTPRequestHandler):
             self._json(403, {"error": "Manager access required."})
             return
         try:
-            if self.path.startswith("/api/products/"):
-                product_id = unquote(self.path.rsplit("/", 1)[-1])
-                products = inventory.load_products()
-                removed = inventory.delete_product(products, product_id)
-                inventory.save_products(products)
+            path = urlparse(self.path).path
+            if path.startswith("/api/products/"):
+                product_id = unquote(path.rsplit("/", 1)[-1])
+                with inventory.data_lock():
+                    products = inventory.load_products()
+                    removed = inventory.delete_product(products, product_id)
+                    inventory.save_products(products)
                 self._json(200, {"deleted": removed["product_id"]})
-            elif self.path == "/api/sales":
+            elif path == "/api/sales":
                 with SALES_LOCK:
-                    _reset_sales_history()
+                    with inventory.data_lock():
+                        _reset_sales_history()
                 self._json(200, {"ok": True, "message": "Sales history cleared."})
             else:
                 self._json(404, {"error": "Not found."})

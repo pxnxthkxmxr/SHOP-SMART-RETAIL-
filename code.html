@@ -1,0 +1,1101 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopSmart — Editorial Blueprint Showcase &amp; Retail OS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream': '#F5F0E6',
+        'on-cream': '#181512',
+        'cobalt': '#1D4ED8',
+        'on-cobalt': '#FFFFFF',
+        'crimson': '#BE123C',
+        'on-crimson': '#FFFFFF',
+        'success': '#34D399',
+        'on-success': '#042F2E',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FDE68A',
+        'coral': '#FB7185',
+        'on-coral': '#4C0519',
+        'coral-container': '#4C0519',
+        'on-coral-container': '#FECDD3',
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#58579B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2DFFF',
+        'light-on-secondary-container': '#140F54',
+        'light-tertiary': '#7E3000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCC',
+        'light-on-tertiary-container': '#351000',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF8FF',
+        'light-on-background': '#1B1B24',
+        'light-surface': '#FCF8FF',
+        'light-surface-dim': '#DCD8E5',
+        'light-surface-bright': '#FCF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2FF',
+        'light-surface-container': '#F0ECF9',
+        'light-surface-container-high': '#EAE6F4',
+        'light-surface-container-highest': '#E4E1EE',
+        'light-on-surface': '#1B1B24',
+        'light-surface-variant': '#E3E0F4',
+        'light-on-surface-variant': '#464555',
+        'light-outline': '#777587',
+        'light-outline-variant': '#C7C4D8',
+        'light-inverse-surface': '#302F39',
+        'light-inverse-on-surface': '#F3EFFC',
+        'light-inverse-primary': '#C3C0FF',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1D00A5',
+        'dark-primary-container': '#4F46E5',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#C3C0FF',
+        'dark-on-secondary': '#2A276A',
+        'dark-secondary-container': '#413F82',
+        'dark-on-secondary-container': '#E2DFFF',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#7B2F00',
+        'dark-on-tertiary-container': '#FFDBCC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E0D16',
+        'dark-on-background': '#E4E1EE',
+        'dark-surface': '#13121B',
+        'dark-surface-dim': '#0E0D16',
+        'dark-surface-bright': '#393842',
+        'dark-surface-container-lowest': '#0E0D16',
+        'dark-surface-container-low': '#1B1B24',
+        'dark-surface-container': '#1F1F28',
+        'dark-surface-container-high': '#2A2933',
+        'dark-surface-container-highest': '#35343E',
+        'dark-on-surface': '#E4E1EE',
+        'dark-surface-variant': '#464555',
+        'dark-on-surface-variant': '#C7C4D8',
+        'dark-outline': '#918FA1',
+        'dark-outline-variant': '#302F3E',
+        'dark-inverse-surface': '#E4E1EE',
+        'dark-inverse-on-surface': '#302F39',
+        'dark-inverse-primary': '#4D44E3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-0.035em', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    #preview-modal > div { width: min(92vw, 1100px); max-width: 1100px; max-height: 90vh; }
+    #preview-body { max-height: 72vh; min-height: 55vh; font-size: 0.95rem; line-height: 1.55; }
+    #user-pill { flex-shrink: 1; }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(195, 192, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(195, 192, 255, 0.055) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .spring-card {
+      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), border-color 120ms ease-out;
+    }
+    .spring-card:hover {
+      transform: translateY(-2px);
+    }
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 280ms cubic-bezier(0.2, 0, 0, 1), transform 280ms cubic-bezier(0.2, 0, 0, 1);
+    }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-dark-background text-dark-on-surface blueprint-grid" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Editorial Top Navigation Bar -->
+    <header class="sticky top-0 z-40 h-16 bg-dark-surface/95 border-b border-dark-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-cobalt text-on-cobalt flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">storefront</span>
+        </div>
+        <div class="flex items-baseline gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface tracking-tight">SHOPSMART</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant hidden sm:inline">RETAIL OS // 2026</span>
+        </div>
+      </div>
+
+      <nav aria-label="Primary sections" class="hidden lg:flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant">
+        <a href="#pulse" class="manager-only px-gutter-md py-gutter-xs rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-md transition-colors duration-state-change">Pulse</a>
+        <a href="#new-sale" class="px-gutter-md py-gutter-xs rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">New Sale</a>
+        <a href="#inventory" class="px-gutter-md py-gutter-xs rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">Inventory</a>
+        <a href="#reports" class="manager-only px-gutter-md py-gutter-xs rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">Reports</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="open-cmd-btn" type="button" class="hidden sm:inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:border-dark-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">search</span>
+          <kbd class="px-gutter-xs rounded-sm bg-dark-surface-container-high font-mono text-mono-sm text-dark-on-surface">Ctrl+K</kbd>
+        </button>
+
+        <!-- Signed-in Staff User Pill -->
+        <div id="user-pill" class="max-w-full flex flex-wrap items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+          <span id="user-name-label" class="font-label text-label-md text-dark-on-surface">Meera Nair</span>
+          <span id="user-role-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-cobalt text-on-cobalt font-label text-label-sm">Manager</span>
+          <span id="user-counter-badge" class="font-mono text-mono-sm text-dark-on-surface-variant">CTR-01</span>
+          <button id="logout-btn" type="button" title="Sign out" class="inline-flex shrink-0 items-center justify-center w-8 h-8 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant hover:text-coral transition-colors duration-state-change" aria-label="Logout or switch staff">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+          </button>
+        </div>
+
+        <a href="#new-sale" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-cobalt text-on-cobalt font-label text-label-lg hover:bg-dark-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">New Sale</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- HERO SHOWCASE SECTION (Dreamz + Shopify Editions Inspired) -->
+    <section id="hero" class="border-b border-dark-outline-variant px-gutter-lg py-gutter-xl">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+
+        <!-- Left Editorial Hero Copy -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">SRI GANESH MART • COUNTER 01 LIVE</span>
+          </div>
+
+          <h1 data-design-text-token="display-xl" class="font-display text-display-xl-mobile lg:text-display-xl text-dark-on-surface uppercase text-balance">
+            COMMERCE BUILT FOR THE INDIAN COUNTER.
+          </h1>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+            Instant Rupee billing, GST-compliant receipts, live stock intelligence, and editorial sales reports—engineered for speed under counter pressure.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="#new-sale" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-cream text-on-cream font-label text-label-lg hover:bg-dark-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">START NEW SALE</span>
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#reports" class="manager-only inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:border-dark-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">VIEW REPORTS</span>
+            </a>
+            <button id="open-login-hero-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">pin</span>
+              <span>Staff PIN Login</span>
+            </button>
+          </div>
+
+          <!-- 3 Editorial Spec Columns -->
+          <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary">01 / TELEMETRY</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Live Rupee pulse &amp; 7-day trend velocity</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success">02 / COUNTER POS</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">1-tap cart, GST math &amp; stock guardrails</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-coral">03 / DATA EXPORT</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">CSV, JSON &amp; daily summary reports</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Blueprint Node Graph Card (Shopify Editions Inspired) -->
+        <div class="lg:col-span-5 spring-card rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md relative overflow-hidden" style="background-image: radial-gradient(circle at top right, rgba(29, 78, 216, 0.28), transparent 65%);">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">SYSTEM TOPOLOGY // LIVE</span>
+            <span id="topology-bills-today" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">0 BILLS TODAY</span>
+          </div>
+
+          <svg viewBox="0 0 380 230" class="w-full h-56" role="img" aria-label="ShopSmart connected commerce architecture diagram">
+            <line x1="190" y1="115" x2="75" y2="48" stroke="#4F46E5" stroke-width="1.5" stroke-dasharray="4 3"></line>
+            <line x1="190" y1="115" x2="305" y2="48" stroke="#34D399" stroke-width="1.5" stroke-dasharray="4 3"></line>
+            <line x1="190" y1="115" x2="75" y2="182" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="4 3"></line>
+            <line x1="190" y1="115" x2="305" y2="182" stroke="#FB7185" stroke-width="1.5" stroke-dasharray="4 3"></line>
+
+            <circle cx="190" cy="115" r="34" fill="#1D4ED8" stroke="#C3C0FF" stroke-width="2"></circle>
+            <text id="topology-revenue" x="190" y="112" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="700">₹0.00</text>
+            <text x="190" y="126" text-anchor="middle" fill="#E2DFFF" font-family="Source Code Pro, monospace" font-size="9">REVENUE</text>
+
+            <rect x="20" y="24" width="110" height="44" rx="10" fill="#1F1F28" stroke="#4F46E5" stroke-width="1.5"></rect>
+            <text x="75" y="44" text-anchor="middle" fill="#E4E1EE" font-family="Inter, sans-serif" font-size="11" font-weight="600">POS Counter</text>
+            <text id="topology-bills" x="75" y="58" text-anchor="middle" fill="#C3C0FF" font-family="Source Code Pro, monospace" font-size="9">0 BILLS</text>
+
+            <rect x="250" y="24" width="110" height="44" rx="10" fill="#1F1F28" stroke="#34D399" stroke-width="1.5"></rect>
+            <text x="305" y="44" text-anchor="middle" fill="#E4E1EE" font-family="Inter, sans-serif" font-size="11" font-weight="600">Inventory</text>
+            <text id="topology-products" x="305" y="58" text-anchor="middle" fill="#34D399" font-family="Source Code Pro, monospace" font-size="9">0 PRODUCTS</text>
+
+            <rect x="20" y="160" width="110" height="44" rx="10" fill="#1F1F28" stroke="#FBBF24" stroke-width="1.5"></rect>
+            <text x="75" y="180" text-anchor="middle" fill="#E4E1EE" font-family="Inter, sans-serif" font-size="11" font-weight="600">Stock Alerts</text>
+            <text id="topology-low-stock" x="75" y="194" text-anchor="middle" fill="#FBBF24" font-family="Source Code Pro, monospace" font-size="9">0 ITEMS &lt; 10</text>
+
+            <rect x="250" y="160" width="110" height="44" rx="10" fill="#1F1F28" stroke="#FB7185" stroke-width="1.5"></rect>
+            <text x="305" y="180" text-anchor="middle" fill="#E4E1EE" font-family="Inter, sans-serif" font-size="11" font-weight="600">Module D</text>
+            <text x="305" y="194" text-anchor="middle" fill="#FB7185" font-family="Source Code Pro, monospace" font-size="9">CSV / JSON / TXT</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-section pb-24">
+
+      <!-- MODULE C: LIVE REVENUE PULSE & STOCK TELEMETRY (Manager-only) -->
+      <section id="pulse" class="manager-only reveal-section flex flex-col gap-gutter-md">
+        <div class="flex items-end justify-between gap-gutter-md">
+          <div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary">MODULE C // LIVE PULSE</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Revenue &amp; Stock Telemetry</h2>
+          </div>
+          <span id="pulse-date-label" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant tabular-nums"></span>
+        </div>
+
+        <!-- 4 Animated KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="spring-card h-full rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm" style="background-image: radial-gradient(circle at top right, rgba(79, 70, 229, 0.25), transparent 65%);">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Total Sales Revenue</span>
+            <p id="kpi-total-revenue" data-count-to="0" data-prefix="₹" data-design-text-token="headline-lg" class="kpi-counter font-headline text-headline-lg text-dark-on-surface tabular-nums">₹0.00</p>
+            <span id="kpi-revenue-detail" data-design-text-token="body-sm" class="font-body text-body-sm text-success tabular-nums">Today: ₹0.00</span>
+          </article>
+
+          <article class="spring-card h-full rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm" style="background-image: radial-gradient(circle at top right, rgba(52, 211, 153, 0.18), transparent 65%);">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Total Bills &amp; Units Sold</span>
+            <p id="kpi-total-bills" data-count-to="0" data-design-text-token="headline-lg" class="kpi-counter font-headline text-headline-lg text-dark-on-surface tabular-nums">0</p>
+            <span id="kpi-bills-detail" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">0 units today</span>
+          </article>
+
+          <article class="spring-card h-full rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Average Bill Value</span>
+            <p id="kpi-avg-bill" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">₹0.00</p>
+            <span id="kpi-average-detail" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">Average of recorded bills</span>
+          </article>
+
+          <article class="spring-card h-full rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Low Stock Alerts (&lt;10)</span>
+            <p id="kpi-alert-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warning tabular-nums">0</p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Items needing restock</span>
+          </article>
+        </div>
+
+        <!-- Trend Chart + Category-Wise Sales Breakdown -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <article class="spring-card lg:col-span-7 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">7-Day Net Revenue</h3>
+              <span id="pulse-peak" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">Recorded net revenue</span>
+            </header>
+            <svg viewBox="0 0 600 170" class="w-full h-44" role="img" aria-label="7-day revenue velocity chart">
+              <defs>
+                <linearGradient id="pulseGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.4"></stop>
+                  <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <line x1="30" y1="30" x2="580" y2="30" stroke="#302F3E" stroke-dasharray="4 4"></line>
+              <line x1="30" y1="85" x2="580" y2="85" stroke="#302F3E" stroke-dasharray="4 4"></line>
+              <line x1="30" y1="140" x2="580" y2="140" stroke="#302F3E"></line>
+              <path id="revenue-chart-area" d="M 45 140 L 555 140 Z" fill="url(#pulseGrad)"></path>
+              <path id="revenue-chart-line" d="M 45 140 L 555 140" fill="none" stroke="#8582FF" stroke-width="3" stroke-linecap="round"></path>
+              <g id="revenue-chart-dots"></g>
+              <g id="revenue-chart-labels" fill="#918FA1" font-family="Inter, sans-serif" font-size="11" text-anchor="middle"></g>
+            </svg>
+          </article>
+
+          <!-- Category-Wise Sales Breakdown -->
+          <article class="spring-card lg:col-span-5 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Category-Wise Sales</h3>
+              <span id="category-total" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">₹0.00 gross item sales</span>
+            </header>
+            <div id="category-sales-list" class="flex flex-col gap-gutter-sm"></div>
+          </article>
+        </div>
+
+        <!-- Top 3 Best-Selling Products & Highest-Revenue Spotlight + Low Stock Queue -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <article class="spring-card lg:col-span-6 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Top 3 Best-Selling Products</h3>
+                <p id="highest-revenue-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Highest revenue product based on recorded sales.</p>
+              </div>
+              <span class="material-symbols-outlined text-dark-primary text-headline-sm" aria-hidden="true">workspace_premium</span>
+            </header>
+            <div id="top-products-list" class="flex flex-col gap-gutter-xs"></div>
+          </article>
+
+          <article class="spring-card lg:col-span-6 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Low Stock Queue</h3>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Quantity &lt; 10</span>
+            </header>
+            <div id="pulse-low-stock" class="flex flex-col gap-gutter-sm">
+              <div class="low-stock-item flex items-center justify-between p-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant" data-name="Tata Salt (1 kg)">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Tata Salt (1 kg)</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-warning tabular-nums">4 left • ₹28</p>
+                </div>
+                <button type="button" class="restock-action px-gutter-md py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:border-dark-primary">Restock +20</button>
+              </div>
+              <div class="low-stock-item flex items-center justify-between p-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant" data-name="Apsara Platinum Pencils">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Apsara Platinum Pencils</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-coral tabular-nums">2 left • ₹60</p>
+                </div>
+                <button type="button" class="restock-action px-gutter-md py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:border-dark-primary">Restock +20</button>
+              </div>
+              <div class="low-stock-item flex items-center justify-between p-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant" data-name="Fortune Sunlite Oil (1L)">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Fortune Sunlite Oil (1L)</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-warning tabular-nums">6 left • ₹145</p>
+                </div>
+                <button type="button" class="restock-action px-gutter-md py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:border-dark-primary">Restock +20</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- BAND B: MODULE B — SPLIT-VIEW RUPEE POS COUNTER -->
+      <section id="new-sale" class="reveal-section flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success">02 // MODULE B • LIVE COUNTER POS</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">New Sale — Split Counter</h2>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Available to Manager &amp; Counter Staff</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <!-- Left: Searchable & Tappable Product Grid -->
+          <div class="lg:col-span-7 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Tap Product to Add</h3>
+              <div class="relative flex-1 max-w-xs">
+                <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                <input id="pos-search" type="text" placeholder="Search SKU or product..." aria-label="Search products for sale" class="w-full rounded-md bg-dark-surface-container border border-dark-outline-variant pl-9 pr-3 py-gutter-xs text-body-sm text-dark-on-surface placeholder-dark-on-surface-variant focus:border-dark-primary focus:ring-0">
+              </div>
+            </div>
+
+            <div id="pos-product-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <button type="button" class="pos-product-tile text-left p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-dark-primary transition-colors flex flex-col gap-gutter-xs" data-pid="SKU-104">
+                <div class="flex items-center justify-between w-full gap-2">
+                  <span class="font-title text-title-md text-dark-on-surface">Classmate Notebook (172p)</span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant">SKU-104</span>
+                </div>
+                <div class="flex items-center justify-between w-full">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant">Stationery</span>
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-headline text-headline-sm text-dark-primary tabular-nums">₹50</span>
+                    <span class="font-label text-label-sm text-success tabular-nums">42 in stock</span>
+                  </div>
+                </div>
+              </button>
+              <button type="button" class="pos-product-tile text-left p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-dark-primary transition-colors flex flex-col gap-gutter-xs" data-pid="SKU-201">
+                <div class="flex items-center justify-between w-full gap-2">
+                  <span class="font-title text-title-md text-dark-on-surface">ShopSmart featured product</span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant">SKU-201</span>
+                </div>
+                <div class="flex items-center justify-between w-full">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant">Beverages</span>
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-headline text-headline-sm text-dark-primary tabular-nums">₹280</span>
+                    <span class="font-label text-label-sm text-success tabular-nums">18 in stock</span>
+                  </div>
+                </div>
+              </button>
+              <button type="button" class="pos-product-tile text-left p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-dark-primary transition-colors flex flex-col gap-gutter-xs" data-pid="SKU-108">
+                <div class="flex items-center justify-between w-full gap-2">
+                  <span class="font-title text-title-md text-dark-on-surface">Tata Salt (1 kg)</span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant">SKU-108</span>
+                </div>
+                <div class="flex items-center justify-between w-full">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant">Groceries</span>
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-headline text-headline-sm text-dark-primary tabular-nums">₹28</span>
+                    <span class="font-label text-label-sm text-warning tabular-nums">4 in stock</span>
+                  </div>
+                </div>
+              </button>
+              <button type="button" disabled class="pos-product-tile text-left p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant opacity-50 cursor-not-allowed flex flex-col gap-gutter-xs" data-pid="SKU-409">
+                <div class="flex items-center justify-between w-full gap-2">
+                  <span class="font-title text-title-md text-dark-on-surface">Bru Instant Coffee (100g)</span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant">SKU-409</span>
+                </div>
+                <div class="flex items-center justify-between w-full">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant">Beverages</span>
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-headline text-headline-sm text-dark-primary tabular-nums">₹195</span>
+                    <span class="font-label text-label-sm text-coral tabular-nums">Out of Stock</span>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <!-- Recent Bills / Receipts List -->
+            <div class="pt-gutter-md border-t border-dark-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">RECENT BILLS &amp; RECEIPTS</span>
+                <span class="font-body text-body-sm text-dark-on-surface-variant">Click to view or download</span>
+              </div>
+              <div id="recent-bills-list" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs">
+                <button type="button" class="bill-history-btn text-left p-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-dark-primary flex items-center justify-between gap-2" data-bill="20261223-048">
+                  <div>
+                    <p class="font-mono text-mono-sm text-dark-primary">#20261223-048</p>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant">Vikram Patel • C-01</p>
+                  </div>
+                  <span class="font-title text-title-md text-dark-on-surface tabular-nums">₹313.88</span>
+                </button>
+                <button type="button" class="bill-history-btn text-left p-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant hover:border-dark-primary flex items-center justify-between gap-2" data-bill="20261223-047">
+                  <div>
+                    <p class="font-mono text-mono-sm text-dark-primary">#20261223-047</p>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant">Meera Iyer • MGR-HQ</p>
+                  </div>
+                  <span class="font-title text-title-md text-dark-on-surface tabular-nums">₹248.86</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Rupee Cart & Bill Summary -->
+          <div class="lg:col-span-5 rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">Current Bill</h3>
+                <span id="current-bill-number" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary">BILL #20261223-049</span>
+              </div>
+
+              <!-- Customer Info -->
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <input id="cust-name" type="text" value="Aarav Sharma" placeholder="Customer Name" aria-label="Customer name" class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant px-gutter-sm py-gutter-xs text-body-sm text-dark-on-surface focus:border-dark-primary focus:ring-0">
+                <input id="cust-phone" type="tel" value="+91 98204 11290" placeholder="Customer Phone" aria-label="Customer phone" class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant px-gutter-sm py-gutter-xs text-body-sm text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-0">
+              </div>
+
+              <!-- Cart Items -->
+              <div id="pos-cart-items" class="flex flex-col gap-gutter-sm">
+                <div class="cart-row flex items-center justify-between p-gutter-sm rounded-md bg-dark-surface-container-low border border-dark-outline-variant" data-pid="SKU-104">
+                  <div>
+                    <p class="font-title text-title-md text-dark-on-surface">Classmate Notebook (172p)</p>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">₹50 each</p>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <button type="button" class="cart-dec w-7 h-7 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md" aria-label="Decrease quantity">-</button>
+                    <span class="font-label text-label-lg text-dark-on-surface tabular-nums w-6 text-center">2</span>
+                    <button type="button" class="cart-inc w-7 h-7 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md" aria-label="Increase quantity">+</button>
+                    <button type="button" class="cart-rem ml-1 w-7 h-7 rounded-sm bg-coral-container text-on-coral-container font-mono text-mono-sm" aria-label="Remove item">×</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Inline Stock Warning (hidden unless qty > stock) -->
+              <div id="stock-warning" hidden class="p-gutter-sm rounded-md bg-coral-container text-on-coral-container flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">error</span>
+                <span id="stock-warning-text" class="font-body text-body-sm">Quantity exceeds available stock.</span>
+              </div>
+            </div>
+
+            <!-- Totals & Complete Sale -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant">
+              <div class="flex justify-between text-body-sm text-dark-on-surface-variant tabular-nums">
+                <span>Subtotal</span>
+                <span id="bill-subtotal">₹100.00</span>
+              </div>
+              <div class="flex justify-between text-body-sm text-success tabular-nums">
+                <span>Discount (5%)</span>
+                <span id="bill-discount">-₹5.00</span>
+              </div>
+              <div class="flex justify-between text-body-sm text-dark-on-surface-variant tabular-nums">
+                <span>GST (18% on discounted)</span>
+                <span id="bill-tax">₹17.10</span>
+              </div>
+              <div class="flex justify-between items-baseline pt-gutter-xs">
+                <span class="font-title text-title-md text-dark-on-surface">Final Total</span>
+                <span id="bill-total" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">₹112.10</span>
+              </div>
+
+              <button id="complete-sale-btn" type="button" class="w-full py-gutter-sm rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg hover:bg-cobalt transition-colors duration-state-change flex items-center justify-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">receipt_long</span>
+                <span data-design-text-token="label-lg">Complete Sale</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND C: MODULE A — STOCK DIRECTORY & MANAGER INVENTORY CONTROLS -->
+      <section id="inventory" class="reveal-section flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning">03 // MODULE A • STOCK DIRECTORY</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Inventory &amp; Manager Controls</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Search Bar (product_id or name) -->
+            <div class="relative">
+              <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="inv-search" type="text" placeholder="Filter by ID or name..." aria-label="Search inventory by ID or name" class="rounded-md bg-dark-surface-container border border-dark-outline-variant pl-9 pr-3 py-gutter-xs text-body-sm text-dark-on-surface placeholder-dark-on-surface-variant focus:border-dark-primary focus:ring-0">
+            </div>
+
+            <!-- Categories are hydrated from current inventory, including newly added categories. -->
+            <select id="category-filter" aria-label="Filter inventory by category" class="rounded-full bg-dark-surface-container border border-dark-outline-variant px-gutter-md py-gutter-xs text-dark-on-surface font-label text-label-md focus:border-dark-primary focus:ring-0">
+              <option value="All">All categories</option>
+            </select>
+
+            <!-- Manager-Only + Add Product -->
+            <button id="open-add-product-btn" type="button" class="manager-only px-gutter-md py-gutter-xs rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-md hover:bg-cobalt transition-colors flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+              <span>Add Product</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-dark-outline-variant bg-dark-surface-container text-dark-on-surface-variant font-label text-label-md">
+                <th class="py-gutter-sm px-gutter-md">Product ID</th>
+                <th class="py-gutter-sm px-gutter-md">Name</th>
+                <th class="py-gutter-sm px-gutter-md">Category</th>
+                <th class="py-gutter-sm px-gutter-md">Price (₹)</th>
+                <th class="py-gutter-sm px-gutter-md">Qty</th>
+                <th class="py-gutter-sm px-gutter-md">Status</th>
+                <th class="manager-only py-gutter-sm px-gutter-md text-right">Manager Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-tbody" class="divide-y divide-dark-outline-variant font-body text-body-md">
+              <tr class="inv-row hover:bg-dark-surface-container transition-colors" data-pid="SKU-104">
+                <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-dark-on-surface-variant">SKU-104</td>
+                <td class="py-gutter-sm px-gutter-md text-dark-on-surface font-medium">Classmate Notebook (172p)</td>
+                <td class="py-gutter-sm px-gutter-md text-dark-on-surface-variant">Stationery</td>
+                <td class="py-gutter-sm px-gutter-md tabular-nums">₹50</td>
+                <td class="py-gutter-sm px-gutter-md tabular-nums">42</td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">In Stock</span></td>
+                <td class="manager-only py-gutter-sm px-gutter-md text-right"><div class="inline-flex items-center gap-gutter-xs"><button type="button" class="edit-prod-btn px-gutter-sm py-1 rounded-md bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-sm text-dark-on-surface">Edit</button><button type="button" class="del-prod-btn px-gutter-sm py-1 rounded-md bg-coral-container text-on-coral-container font-label text-label-sm">Delete</button></div></td>
+              </tr>
+              <tr class="inv-row hover:bg-dark-surface-container transition-colors" data-pid="SKU-201">
+                <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-dark-on-surface-variant">SKU-201</td>
+                <td class="py-gutter-sm px-gutter-md text-dark-on-surface font-medium">ShopSmart featured product</td>
+                <td class="py-gutter-sm px-gutter-md text-dark-on-surface-variant">Beverages</td>
+                <td class="py-gutter-sm px-gutter-md tabular-nums">₹280</td>
+                <td class="py-gutter-sm px-gutter-md tabular-nums">18</td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">In Stock</span></td>
+                <td class="manager-only py-gutter-sm px-gutter-md text-right"><div class="inline-flex items-center gap-gutter-xs"><button type="button" class="edit-prod-btn px-gutter-sm py-1 rounded-md bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-sm text-dark-on-surface">Edit</button><button type="button" class="del-prod-btn px-gutter-sm py-1 rounded-md bg-coral-container text-on-coral-container font-label text-label-sm">Delete</button></div></td>
+              </tr>
+              <tr class="inv-row hover:bg-dark-surface-container transition-colors" data-pid="SKU-108">
+                <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-dark-on-surface-variant">SKU-108</td>
+                <td class="py-gutter-sm px-gutter-md text-dark-on-surface font-medium">Tata Salt (1 kg)</td>
+                <td class="py-gutter-sm px-gutter-md text-dark-on-surface-variant">Groceries</td>
+                <td class="py-gutter-sm px-gutter-md tabular-nums">₹28</td>
+                <td class="py-gutter-sm px-gutter-md tabular-nums">4</td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Low Stock</span></td>
+                <td class="manager-only py-gutter-sm px-gutter-md text-right"><div class="inline-flex items-center gap-gutter-xs"><button type="button" class="edit-prod-btn px-gutter-sm py-1 rounded-md bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-sm text-dark-on-surface">Edit</button><button type="button" class="del-prod-btn px-gutter-sm py-1 rounded-md bg-coral-container text-on-coral-container font-label text-label-sm">Delete</button></div></td>
+              </tr>
+              <tr class="inv-row hover:bg-dark-surface-container transition-colors" data-pid="SKU-305">
+                <td class="py-gutter-sm px-gutter-md font-mono text-mono-sm text-dark-on-surface-variant">SKU-305</td>
+                <td class="py-gutter-sm px-gutter-md text-dark-on-surface font-medium">Apsara Platinum Pencils</td>
+                <td class="py-gutter-sm px-gutter-md text-dark-on-surface-variant">Stationery</td>
+                <td class="py-gutter-sm px-gutter-md tabular-nums">₹60</td>
+                <td class="py-gutter-sm px-gutter-md tabular-nums">2</td>
+                <td class="py-gutter-sm px-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Low Stock</span></td>
+                <td class="manager-only py-gutter-sm px-gutter-md text-right"><div class="inline-flex items-center gap-gutter-xs"><button type="button" class="edit-prod-btn px-gutter-sm py-1 rounded-md bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-sm text-dark-on-surface">Edit</button><button type="button" class="del-prod-btn px-gutter-sm py-1 rounded-md bg-coral-container text-on-coral-container font-label text-label-sm">Delete</button></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BAND D: MODULE D — EDITORIAL REPORTS, DATA HUB & MANAGER ADMIN -->
+      <section id="reports" class="manager-only reveal-section flex flex-col gap-gutter-md">
+        <div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-coral">04 // MODULE D • REPORTS &amp; ADMIN</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Editorial Reports, Data Hub &amp; Manager Admin</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- Cobalt Block: Daily Sales Report -->
+          <article class="spring-card rounded-lg bg-cobalt text-on-cobalt p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">DAILY SALES REPORT</span>
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">calendar_month</span>
+              </div>
+              <h3 id="daily-card-revenue" data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums">₹0.00</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm">Select a date to inspect daily revenue, invoices, and category totals.</p>
+              <input id="daily-report-date" type="date" value="2026-12-23" aria-label="Select daily report date" class="mt-gutter-xs rounded-md bg-dark-surface/30 border border-on-cobalt/30 text-on-cobalt font-body text-body-sm px-gutter-sm py-gutter-xs focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <button id="view-daily-report-btn" type="button" class="w-full py-gutter-xs rounded-full bg-cream text-on-cream font-label text-label-md hover:bg-on-cobalt transition-colors duration-state-change">
+                View Daily Report
+              </button>
+              <button id="download-daily-txt-btn" type="button" class="w-full py-gutter-xs rounded-full bg-dark-surface/30 border border-on-cobalt/40 text-on-cobalt font-label text-label-md hover:bg-dark-surface/50 transition-colors duration-state-change">
+                Download Daily .TXT
+              </button>
+            </div>
+          </article>
+
+          <!-- Crimson Block: Summary & Top Performers -->
+          <article class="spring-card rounded-lg bg-crimson text-on-crimson p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">SUMMARY &amp; TOP PERFORMERS</span>
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">workspace_premium</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md">ShopSmart Sales Summary</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Live top-selling products and revenue from recorded transactions.</p>
+              <ul id="summary-top-products" class="pt-gutter-xs flex flex-col gap-gutter-xs font-body text-body-sm tabular-nums"></ul>
+            </div>
+            <button id="preview-summary-txt-btn" type="button" class="w-full py-gutter-xs rounded-full bg-cream text-on-cream font-label text-label-md hover:bg-on-crimson transition-colors duration-state-change">
+              Preview Summary .TXT
+            </button>
+          </article>
+
+          <!-- Cream Block: CSV & JSON Data Exports -->
+          <article class="spring-card rounded-lg bg-cream text-on-cream p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">CSV &amp; JSON DATA EXPORTS</span>
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">inventory</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md">Live Store Snapshots</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm">Export full inventory catalog or raw sales ledger directly from the Python backend.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <button id="export-products-csv-btn" type="button" class="w-full py-gutter-xs rounded-full bg-on-cream text-cream font-label text-label-md hover:bg-cobalt hover:text-on-cobalt transition-colors duration-state-change">
+                Export products.csv
+              </button>
+              <button id="export-sales-json-btn" type="button" class="w-full py-gutter-xs rounded-full bg-on-cream/10 border border-on-cream/30 text-on-cream font-label text-label-md hover:bg-on-cream hover:text-cream transition-colors duration-state-change">
+                Export sales.json
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Manager Admin Strip -->
+        <div class="manager-only rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary">MANAGER ADMIN STRIP</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Reset staff counter PINs or clear sales history for a fresh shift.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <select id="admin-staff-select" aria-label="Select staff member" class="rounded-md bg-dark-surface-container border border-dark-outline-variant px-gutter-sm py-gutter-xs text-body-sm text-dark-on-surface focus:border-dark-primary focus:ring-0">
+              <option value="mgr-01">Ananya Rao (Manager)</option>
+              <option value="ctr-01">Rohan Verma (Counter C-01)</option>
+              <option value="ctr-02">Priya Nair (Counter C-02)</option>
+            </select>
+            <input id="admin-new-pin" type="password" maxlength="4" placeholder="New 4-digit PIN" aria-label="New staff PIN" class="w-36 rounded-md bg-dark-surface-container border border-dark-outline-variant px-gutter-sm py-gutter-xs text-body-sm text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-0">
+            <button id="reset-pin-btn" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-md hover:bg-cobalt transition-colors">
+              Reset Staff PIN
+            </button>
+            <button id="open-reset-sales-btn" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-coral-container text-on-coral-container border border-coral/30 font-label text-label-md hover:bg-crimson hover:text-on-crimson transition-colors">
+              Reset Sales History
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Ctrl+K Command Palette Modal -->
+  <div id="cmd-modal" hidden class="fixed inset-0 z-50 bg-dark-background/80 flex items-start justify-center pt-24 px-gutter-md" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="w-full max-w-lg rounded-lg bg-dark-surface-container border border-dark-outline-variant overflow-hidden">
+      <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm border-b border-dark-outline-variant">
+        <span class="material-symbols-outlined text-dark-primary text-headline-sm" aria-hidden="true">search</span>
+        <input id="cmd-search" type="text" placeholder="Jump to Pulse, POS, Inventory, Reports, or SKU..." class="w-full bg-transparent border-0 text-dark-on-surface placeholder-dark-on-surface-variant font-body text-body-md focus:ring-0">
+        <button id="cmd-close-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high font-mono text-mono-sm text-dark-on-surface-variant">Esc</button>
+      </div>
+      <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+        <a href="#new-sale" class="cmd-link px-gutter-sm py-gutter-sm rounded-md hover:bg-dark-surface-container-high flex justify-between text-body-md text-dark-on-surface"><span>Open New Sale Counter</span><span class="font-mono text-mono-sm text-dark-on-surface-variant">POS</span></a>
+        <a href="#inventory" class="cmd-link px-gutter-sm py-gutter-sm rounded-md hover:bg-dark-surface-container-high flex justify-between text-body-md text-dark-on-surface"><span>Search Stock Directory</span><span class="font-mono text-mono-sm text-dark-on-surface-variant">INV</span></a>
+        <a href="#pulse" class="manager-only cmd-link px-gutter-sm py-gutter-sm rounded-md hover:bg-dark-surface-container-high flex justify-between text-body-md text-dark-on-surface"><span>Module C: Revenue &amp; Stock Pulse</span><span class="font-mono text-mono-sm text-dark-on-surface-variant">PLS</span></a>
+        <a href="#new-sale" class="cmd-link px-gutter-sm py-gutter-sm rounded-md hover:bg-dark-surface-container-high flex justify-between text-body-md text-dark-on-surface"><span>Module B: New Sale POS Counter</span><span class="font-mono text-mono-sm text-dark-on-surface-variant">POS</span></a>
+        <a href="#inventory" class="cmd-link px-gutter-sm py-gutter-sm rounded-md hover:bg-dark-surface-container-high flex justify-between text-body-md text-dark-on-surface"><span>Module A: Stock Directory</span><span class="font-mono text-mono-sm text-dark-on-surface-variant">INV</span></a>
+        <a href="#reports" class="manager-only cmd-link px-gutter-sm py-gutter-sm rounded-md hover:bg-dark-surface-container-high flex justify-between text-body-md text-dark-on-surface"><span>Module D: Reports &amp; Admin</span><span class="font-mono text-mono-sm text-dark-on-surface-variant">RPT</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Staff PIN Login Modal -->
+  <div id="login-modal" hidden class="fixed inset-0 z-50 bg-dark-background/85 flex items-center justify-center px-gutter-md" role="dialog" aria-modal="true" aria-label="Staff PIN Login">
+    <div class="w-full max-w-lg rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-mono-sm text-dark-primary">ROLE-BASED ACCESS</span>
+          <h3 class="font-headline text-headline-md text-dark-on-surface">Staff Counter Sign-In</h3>
+        </div>
+        <button id="login-close-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high font-mono text-mono-sm text-dark-on-surface-variant">Close</button>
+      </div>
+
+      <!-- Selectable Staff / Counter Accounts -->
+      <div id="staff-options-list" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-xs">
+        <!-- Populated by GET /api/login-options -->
+      </div>
+
+      <!-- 4-6 Digit PIN Input & Pad -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <input id="login-pin-input" type="password" maxlength="4" placeholder="Enter 4-digit PIN" aria-label="Staff PIN" class="flex-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant px-gutter-md py-gutter-sm text-title-md text-dark-on-surface tracking-widest tabular-nums focus:border-dark-primary focus:ring-0">
+          <button id="login-submit-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg hover:bg-cobalt transition-colors">
+            Unlock
+          </button>
+        </div>
+        <div class="grid grid-cols-6 gap-gutter-xs" aria-label="Numeric PIN pad">
+          <button type="button" class="pin-key py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant font-mono text-body-md text-dark-on-surface hover:border-dark-primary" data-key="1">1</button>
+          <button type="button" class="pin-key py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant font-mono text-body-md text-dark-on-surface hover:border-dark-primary" data-key="2">2</button>
+          <button type="button" class="pin-key py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant font-mono text-body-md text-dark-on-surface hover:border-dark-primary" data-key="3">3</button>
+          <button type="button" class="pin-key py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant font-mono text-body-md text-dark-on-surface hover:border-dark-primary" data-key="4">4</button>
+          <button type="button" class="pin-key py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant font-mono text-body-md text-dark-on-surface hover:border-dark-primary" data-key="5">5</button>
+          <button type="button" class="pin-key py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant font-mono text-body-md text-dark-on-surface hover:border-dark-primary" data-key="6">6</button>
+          <button type="button" class="pin-key py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant font-mono text-body-md text-dark-on-surface hover:border-dark-primary" data-key="7">7</button>
+          <button type="button" class="pin-key py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant font-mono text-body-md text-dark-on-surface hover:border-dark-primary" data-key="8">8</button>
+          <button type="button" class="pin-key py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant font-mono text-body-md text-dark-on-surface hover:border-dark-primary" data-key="9">9</button>
+          <button type="button" class="pin-key py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant font-mono text-body-md text-dark-on-surface hover:border-dark-primary" data-key="0">0</button>
+          <button type="button" id="pin-back-btn" class="py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant font-mono text-body-sm text-dark-on-surface-variant hover:border-dark-primary">DEL</button>
+          <button type="button" id="pin-clear-btn" class="py-gutter-xs rounded-md bg-coral-container border border-coral/30 font-mono text-body-sm text-on-coral-container">CLR</button>
+        </div>
+        <p class="font-body text-body-sm text-dark-on-surface-variant">Choose your staff account and enter its assigned four-digit PIN.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Product Modal (Manager-Only) -->
+  <div id="product-modal" hidden class="fixed inset-0 z-50 bg-dark-background/80 flex items-center justify-center px-gutter-md" role="dialog" aria-modal="true" aria-label="Add or Edit Product">
+    <div class="w-full max-w-md rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 id="product-modal-title" class="font-headline text-headline-sm text-dark-on-surface">Add Product</h3>
+        <button id="product-modal-close" type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high font-mono text-mono-sm text-dark-on-surface-variant">Close</button>
+      </div>
+      <form id="product-form" class="flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-dark-on-surface-variant">Product ID</span>
+          <input id="prod-id-input" type="text" required placeholder="e.g. SKU-401" class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant px-gutter-sm py-gutter-xs text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-dark-on-surface-variant">Product Name</span>
+          <input id="prod-name-input" type="text" required placeholder="e.g. Parle-G Gold (250g)" class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant px-gutter-sm py-gutter-xs text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-dark-on-surface-variant">Category</span>
+          <select id="prod-cat-input" class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant px-gutter-sm py-gutter-xs text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-0">
+            <option value="Groceries">Groceries</option>
+            <option value="Beverages">Beverages</option>
+            <option value="Stationery">Stationery</option>
+          </select>
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Price (₹)</span>
+            <input id="prod-price-input" type="number" min="1" step="0.01" required placeholder="50" class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant px-gutter-sm py-gutter-xs text-body-md text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Quantity</span>
+            <input id="prod-qty-input" type="number" min="0" step="1" required placeholder="25" class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant px-gutter-sm py-gutter-xs text-body-md text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-0">
+          </label>
+        </div>
+        <button type="submit" class="mt-gutter-xs w-full py-gutter-sm rounded-md bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg hover:bg-cobalt transition-colors">
+          Save Product
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Printable Receipt Modal -->
+  <div id="receipt-modal" hidden class="fixed inset-0 z-50 bg-dark-background/80 flex items-center justify-center px-gutter-md" role="dialog" aria-modal="true" aria-label="Printable Receipt">
+    <div class="w-full max-w-md rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-mono-sm text-success">STOCK UPDATED AUTOMATICALLY</span>
+          <h3 id="receipt-title" class="font-headline text-headline-sm text-dark-on-surface">Receipt #20261223-049</h3>
+        </div>
+        <button id="receipt-close" type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high font-mono text-mono-sm text-dark-on-surface-variant">Close</button>
+      </div>
+      <pre id="receipt-body" class="p-gutter-md rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface whitespace-pre-wrap overflow-x-auto"></pre>
+      <button id="download-receipt-btn" type="button" class="w-full py-gutter-sm rounded-full bg-cream text-on-cream font-label text-label-lg hover:bg-cobalt hover:text-on-cobalt transition-colors">
+        Download Receipt (.TXT)
+      </button>
+    </div>
+  </div>
+
+  <!-- Report / Export Preview Modal -->
+  <div id="preview-modal" hidden class="fixed inset-0 z-50 bg-dark-background/80 flex items-center justify-center px-gutter-md" role="dialog" aria-modal="true" aria-label="Report Preview">
+    <div class="w-full max-w-5xl rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 id="preview-title" class="font-headline text-headline-sm text-dark-on-surface">Summary Report</h3>
+        <button id="preview-close" type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high font-mono text-mono-sm text-dark-on-surface-variant">Close</button>
+      </div>
+      <pre id="preview-body" class="max-h-[72vh] min-h-[55vh] p-gutter-lg rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-sm leading-relaxed text-dark-on-surface whitespace-pre-wrap overflow-auto"></pre>
+    </div>
+  </div>
+
+  <!-- Reset Sales Confirmation Modal -->
+  <div id="reset-sales-modal" hidden class="fixed inset-0 z-50 bg-dark-background/80 flex items-center justify-center px-gutter-md" role="dialog" aria-modal="true" aria-label="Confirm Reset Sales History">
+    <div class="w-full max-w-sm rounded-lg bg-dark-surface-container border border-coral/40 p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm text-coral">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">warning</span>
+        <h3 class="font-headline text-headline-sm text-dark-on-surface">Reset Sales History?</h3>
+      </div>
+      <p class="font-body text-body-md text-dark-on-surface-variant">This will clear all recorded bills and reset daily telemetry via <span class="font-mono text-dark-on-surface">DELETE /api/sales</span>. Inventory quantities remain intact.</p>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-reset-sales-btn" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-md text-dark-on-surface">Cancel</button>
+        <button id="confirm-reset-sales-btn" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-crimson text-on-crimson font-label text-label-md">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-bar" hidden class="fixed bottom-6 right-6 z-50 rounded-md bg-dark-surface-container-high border border-success px-gutter-md py-gutter-sm flex items-center gap-gutter-sm" role="status" aria-live="polite">
+    <span class="material-symbols-outlined text-success text-headline-sm" aria-hidden="true">check_circle</span>
+    <span id="toast-text" class="font-body text-body-md text-dark-on-surface">Done</span>
+  </div>
+
+  <script>
+  (() => {
+    const $ = (s, root=document) => root.querySelector(s);
+    const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const money = n => '₹' + Number(n || 0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+    function countTo(el,target,format){const end=Number(target)||0;if(el.dataset.liveCount===String(end))return;el.dataset.liveCount=String(end);const start=performance.now(),duration=420;function frame(now){const t=Math.min(1,(now-start)/duration),value=end*(1-Math.pow(1-t,3));el.textContent=format(value);if(t<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);}
+    let state = {products:[], sales:[], analytics:{}, sale_counters:{}, today:new Date().toISOString().slice(0,10), discount_rate:.05, tax_rate:.18};
+    let currentUser = null, staffOptions = [], selectedStaffId = '', cart = [], activeCategory = 'All', editingId = null, activeBill = null, toastTimer;
+    const loginModal = $('#login-modal'), productModal = $('#product-modal'), receiptModal = $('#receipt-modal'), previewModal = $('#preview-modal'), resetModal = $('#reset-sales-modal');
+    function notify(message) { $('#toast-text').textContent=message; $('#toast-bar').hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(()=>$('#toast-bar').hidden=true,3200); }
+    async function api(url, options={}) {
+      const res = await fetch(url,{credentials:'same-origin',...options});
+      const type=res.headers.get('content-type')||'';
+      const value=type.includes('application/json') ? await res.json() : await res.text();
+      if(!res.ok) throw new Error(value?.error || `Request failed (${res.status})`);
+      return value;
+    }
+    function download(url) { const a=document.createElement('a'); a.href=url; a.hidden=true; document.body.append(a); a.click(); a.remove(); }
+    function toggle(el, show) { if(el) el.hidden=!show; }
+    function applyRole() {
+      const manager=currentUser?.role==='manager';
+      $('#user-name-label').textContent=currentUser?.name||'Signed Out';
+      $('#user-role-badge').textContent=currentUser ? (manager?'Manager':'Counter') : 'Guest';
+      $('#user-counter-badge').textContent=currentUser ? (manager?'Manager':`Counter ${currentUser.counter}`) : '--';
+      $('#user-role-badge').className='px-2 py-0.5 rounded-full font-mono text-mono-sm '+(manager?'bg-dark-primary-container text-dark-on-primary-container':'bg-success-container text-on-success-container');
+      $$('.manager-only').forEach(el=>toggle(el,manager));
+      toggle($('#user-pill'),!!currentUser); toggle($('#open-login-hero-btn'),!currentUser);
+      $('#logout-btn').title=currentUser?'Sign out':'Sign in';$('#logout-btn').setAttribute('aria-label',currentUser?'Sign out':'Sign in');
+    }
+    function renderLoginOptions() {
+      $('#staff-options-list').innerHTML=staffOptions.map(u=>`<button type="button" data-user="${esc(u.user_id)}" class="staff-opt text-left p-gutter-sm rounded-md border ${u.user_id===selectedStaffId?'bg-dark-primary-container/20 border-dark-primary':'bg-dark-surface-container-low border-dark-outline-variant'}"><span class="font-title text-title-md">${esc(u.name)}</span><span class="block font-mono text-mono-sm">${u.role==='manager'?'Manager':`Counter ${esc(u.counter)}`}</span></button>`).join('');
+      $$('.staff-opt').forEach(b=>b.onclick=()=>{selectedStaffId=b.dataset.user;renderLoginOptions();});
+    }
+    async function openLogin() {
+      try { staffOptions=await api('/api/login-options'); selectedStaffId=staffOptions[0]?.user_id||''; renderLoginOptions(); $('#login-pin-input').value=''; toggle(loginModal,true); }
+      catch(e){notify(e.message);}
+    }
+    function setCurrent(user) { currentUser=user; applyRole(); }
+    function renderInventory() {
+      const q=$('#inv-search').value.trim().toLowerCase();
+      const rows=state.products.filter(p=>(activeCategory==='All'||p.category.toLowerCase()===activeCategory.toLowerCase())&&(`${p.product_id} ${p.name} ${p.category}`.toLowerCase().includes(q)));
+      $('#inventory-tbody').innerHTML=rows.map(p=>`<tr class="inv-row hover:bg-dark-surface-container transition-colors" data-pid="${esc(p.product_id)}"><td class="py-gutter-sm px-gutter-md font-mono">${esc(p.product_id)}</td><td class="py-gutter-sm px-gutter-md">${esc(p.name)}</td><td class="py-gutter-sm px-gutter-md">${esc(p.category)}</td><td class="py-gutter-sm px-gutter-md">${money(p.price)}</td><td class="py-gutter-sm px-gutter-md">${p.quantity}</td><td class="py-gutter-sm px-gutter-md">${p.quantity===0?'Out of stock':p.quantity<10?'Low stock':'In stock'}</td><td class="manager-only py-gutter-sm px-gutter-md text-right"><button type="button" class="edit-prod-btn px-gutter-sm py-1 rounded-md border">Edit / Restock</button> <button type="button" class="del-prod-btn px-gutter-sm py-1 rounded-md bg-coral-container">Delete</button></td></tr>`).join('');
+      $$('.edit-prod-btn').forEach(b=>b.onclick=()=>openProduct(state.products.find(p=>p.product_id===b.closest('tr').dataset.pid)));
+      $$('.del-prod-btn').forEach(b=>b.onclick=async()=>{const id=b.closest('tr').dataset.pid;if(!confirm(`Delete ${id}?`))return;try{await api('/api/products/'+encodeURIComponent(id),{method:'DELETE'});await refresh();notify('Product deleted');}catch(e){notify(e.message);}});
+      applyRole();
+    }
+    function renderPos() {
+      const q=$('#pos-search').value.trim().toLowerCase();
+      $('#pos-product-grid').innerHTML=state.products.filter(p=>`${p.product_id} ${p.name} ${p.category}`.toLowerCase().includes(q)).map(p=>`<button type="button" ${p.quantity<1?'disabled':''} data-pid="${esc(p.product_id)}" class="pos-product-tile text-left p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-xs"><span class="font-title text-title-md">${esc(p.name)}</span><span>${esc(p.product_id)} · ${esc(p.category)}</span><span>${money(p.price)} · ${p.quantity} in stock</span></button>`).join('');
+      $$('.pos-product-tile').forEach(b=>b.onclick=()=>{const p=state.products.find(x=>x.product_id===b.dataset.pid);const item=cart.find(x=>x.product_id===p.product_id);if(item)item.quantity++;else cart.push({product_id:p.product_id,name:p.name,unit_price:p.price,quantity:1,stock:p.quantity});renderCart();});
+    }
+    function renderCart() {
+      $('#pos-cart-items').innerHTML=cart.length?cart.map(i=>`<div class="cart-row flex items-center justify-between p-gutter-sm rounded-md bg-dark-surface-container-low" data-pid="${esc(i.product_id)}"><div>${esc(i.name)} · ${money(i.unit_price)}</div><div><button type="button" class="cart-dec">−</button> ${i.quantity} <button type="button" class="cart-inc">+</button> <button type="button" class="cart-rem">×</button></div></div>`).join(''):'<p>Cart is empty. Add products to begin a sale.</p>';
+      const subtotal=cart.reduce((a,i)=>a+i.unit_price*i.quantity,0),discount=Math.round(subtotal*state.discount_rate*100)/100,tax=Math.round((subtotal-discount)*state.tax_rate*100)/100;
+      $('#bill-subtotal').textContent=money(subtotal);$('#bill-discount').textContent='-'+money(discount);$('#bill-tax').textContent=money(tax);$('#bill-total').textContent=money(subtotal-discount+tax);
+      const over=cart.find(i=>i.quantity>i.stock);toggle($('#stock-warning'),!!over);if(over)$('#stock-warning-text').textContent=`${over.name} exceeds available stock (${over.stock}).`;
+      $$('.cart-inc').forEach(b=>b.onclick=()=>{cart.find(i=>i.product_id===b.closest('.cart-row').dataset.pid).quantity++;renderCart();});
+      $$('.cart-dec').forEach(b=>b.onclick=()=>{const i=cart.find(x=>x.product_id===b.closest('.cart-row').dataset.pid);if(i.quantity>1)i.quantity--;else cart=cart.filter(x=>x!==i);renderCart();});
+      $$('.cart-rem').forEach(b=>b.onclick=()=>{cart=cart.filter(i=>i.product_id!==b.closest('.cart-row').dataset.pid);renderCart();});
+    }
+    function receiptText(b,counter) {
+      return [`SHOPSMART / PESU MART`,`Bill: ${b.bill_number}`,`Date: ${b.date}`,`Counter: ${counter||'Counter not recorded'}`,`Customer: ${b.customer.name} (${b.customer.phone})`,'--------------------------------',...b.items.map(i=>`${i.quantity} x ${i.name} @ ${money(i.unit_price)} = ${money(i.line_total)}`),'--------------------------------',`Subtotal: ${money(b.subtotal)}`,`Discount: ${money(b.discount)}`,`GST: ${money(b.tax)}`,`TOTAL: ${money(b.total)}`].join('\n');
+    }
+    function showReceipt(b,counter) { activeBill=b.bill_number;$('#receipt-title').textContent=`Receipt ${b.bill_number}`;$('#receipt-body').textContent=receiptText(b,counter);toggle(receiptModal,true); }
+    function renderSales() {
+      const list=$('#recent-bills-list'); const sales=state.sales.slice().reverse().slice(0,6);
+      list.innerHTML=sales.map(b=>`<button type="button" class="bill-history-btn text-left p-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between gap-2" data-bill="${esc(b.bill_number)}"><span><b>${esc(b.bill_number)}</b><br>${esc(b.customer.name)} · ${esc(state.sale_counters?.[b.bill_number]||'Counter not recorded')}</span><b>${money(b.total)}</b></button>`).join('')||'<p>No sales recorded yet.</p>';
+      $$('.bill-history-btn').forEach(b=>b.onclick=()=>{const sale=state.sales.find(s=>s.bill_number===b.dataset.bill);if(sale)showReceipt(sale,state.sale_counters?.[sale.bill_number]);});
+    }
+    function renderCategoryOptions() {
+      const select=$('#category-filter'), previous=activeCategory;
+      const categories=[...new Set(state.products.map(p=>p.category.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+      select.innerHTML='<option value="All">All categories</option>'+categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      activeCategory=categories.includes(previous)?previous:'All';select.value=activeCategory;
+    }
+    function renderRevenueChart() {
+      const anchor=new Date(`${state.today}T12:00:00`), days=[];
+      for(let offset=-6;offset<=0;offset++){const d=new Date(anchor);d.setDate(anchor.getDate()+offset);const key=d.toISOString().slice(0,10);const revenue=state.sales.filter(s=>s.date===key).reduce((sum,s)=>sum+Number(s.total||0),0);days.push({date:key,revenue});}
+      const peak=Math.max(0,...days.map(d=>d.revenue)), points=days.map((d,i)=>({x:45+i*85,y:140-(peak?d.revenue/peak*105:0),...d}));
+      const line=points.map((p,i)=>`${i?'L':'M'} ${p.x} ${p.y}`).join(' ');
+      $('#revenue-chart-line').setAttribute('d',line);$('#revenue-chart-area').setAttribute('d',`${line} L 555 140 L 45 140 Z`);
+      $('#revenue-chart-dots').innerHTML=points.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="${i===6?5:3}" fill="${i===6?'#34D399':'#8582FF'}" stroke="#0E0D16" stroke-width="2"></circle>`).join('');
+      $('#revenue-chart-labels').innerHTML=points.map((p,i)=>{const d=new Date(`${p.date}T12:00:00`);return `<text x="${p.x}" y="160" fill="${i===6?'#E4E1EE':'#918FA1'}" font-weight="${i===6?600:400}">${d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})}</text>`;}).join('');
+      return {peak};
+    }
+    function renderState() {
+      const a=state.analytics||{}, todaySales=state.sales.filter(s=>s.date===state.today);
+      const todayRevenue=todaySales.reduce((sum,s)=>sum+Number(s.total||0),0);
+      const todayUnits=todaySales.reduce((sum,s)=>sum+s.items.reduce((n,i)=>n+Number(i.quantity||0),0),0);
+      const lowCount=state.products.filter(p=>p.quantity<10).length;
+      countTo($('#kpi-total-revenue'),a.total_revenue,money);
+      countTo($('#kpi-total-bills'),a.total_bills||0,n=>Math.round(n).toLocaleString('en-IN'));
+      countTo($('#kpi-avg-bill'),a.average_bill,money);
+      countTo($('#kpi-alert-count'),lowCount,n=>String(Math.round(n)));
+      $('#kpi-revenue-detail').textContent=`Today (${state.today}): ${money(todayRevenue)}`;
+      $('#kpi-bills-detail').textContent=`Today: ${todaySales.length} bills · ${todayUnits} units`;
+      $('#pulse-date-label').textContent=`${state.today} • Manager Analytics`;
+      const sevenDay=renderRevenueChart();$('#pulse-peak').textContent=`7-day peak: ${money(sevenDay.peak)}`;
+      $('#topology-revenue').textContent=money(a.total_revenue);
+      $('#topology-bills').textContent=`${a.total_bills||0} BILLS`;$('#topology-bills-today').textContent=`${todaySales.length} BILLS TODAY`;
+      $('#topology-products').textContent=`${state.products.length} PRODUCTS`;
+      $('#topology-low-stock').textContent=`${lowCount} ITEMS < 10`;
+      $('#daily-report-date').value=state.today;
+      $('#daily-card-revenue').textContent=money(todayRevenue);
+      const categories=Object.entries(a.category_sales||{}), gross=categories.reduce((n,[,v])=>n+Number(v.revenue||0),0);
+      $('#category-total').textContent=`${money(gross)} gross item sales`;
+      $('#category-sales-list').innerHTML=categories.length?categories.map(([name,value],i)=>{const pct=gross?Number(value.revenue||0)/gross*100:0;const color=['bg-dark-primary-container','bg-success','bg-warning','bg-coral'][i%4];return `<div class="flex flex-col gap-gutter-xs"><div class="flex justify-between gap-2 text-body-sm"><span class="text-dark-on-surface">${esc(name)} <span class="text-dark-on-surface-variant">(${value.units_sold} units)</span></span><span class="text-dark-on-surface-variant tabular-nums">${money(value.revenue)} (${pct.toFixed(1)}%)</span></div><div class="h-2 rounded-full bg-dark-surface-container-high overflow-hidden"><div class="h-full ${color}" style="width:${pct.toFixed(1)}%"></div></div></div>`;}).join(''):'<p class="text-dark-on-surface-variant">No recorded category sales yet.</p>';
+      const top=a.top_products||[], high=a.highest_revenue_product;
+      $('#highest-revenue-summary').innerHTML=high?`Highest item revenue: <strong class="text-success">${esc(high.name)} (${money(high.revenue)}, ${high.quantity_sold} sold)</strong>`:'No product sales recorded yet.';
+      $('#top-products-list').innerHTML=top.length?top.map((p,i)=>`<div class="flex items-center justify-between gap-3 p-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant"><span class="font-title text-title-md text-dark-on-surface">${i+1}. ${esc(p.name)}</span><span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">${p.quantity_sold} sold · ${money(p.revenue)}</span></div>`).join(''):'<p class="text-dark-on-surface-variant">No product sales recorded yet.</p>';
+      $('#summary-top-products').innerHTML=top.length?top.map((p,i)=>`<li>${i+1}. ${esc(p.name)} — ${p.quantity_sold} sold · ${money(p.revenue)}</li>`).join(''):'<li>No product sales recorded yet.</li>';
+      renderCategoryOptions();
+      const low=state.products.filter(p=>p.quantity<10).slice(0,5);$('#pulse-low-stock').innerHTML=low.map(p=>`<div class="low-stock-item flex items-center justify-between p-gutter-sm rounded-md" data-pid="${esc(p.product_id)}"><span>${esc(p.name)} · ${p.quantity} left</span><button type="button" class="restock-action px-gutter-md py-gutter-xs rounded-full">Restock +20</button></div>`).join('')||'<p>No low stock items.</p>';
+      $$('.restock-action').forEach(b=>b.onclick=async()=>{const row=b.closest('.low-stock-item'),p=state.products.find(x=>x.product_id===row.dataset.pid);try{await api('/api/products/'+encodeURIComponent(p.product_id),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({quantity:p.quantity+20})});await refresh();notify(`Restocked ${p.name}`);}catch(e){notify(e.message);}});
+      renderInventory();renderPos();renderCart();renderSales();
+    }
+    async function refresh() { state=await api('/api/state');renderState(); }
+    function openProduct(p=null) { editingId=p?.product_id||null;$('#product-modal-title').textContent=p?'Edit / Restock Product':'Add Product';$('#prod-id-input').value=p?.product_id||'';$('#prod-id-input').disabled=!!p;$('#prod-name-input').value=p?.name||'';$('#prod-name-input').readOnly=!!p;$('#prod-cat-input').value=p?.category||'';$('#prod-cat-input').readOnly=!!p;$('#prod-price-input').value=p?.price??'';$('#prod-qty-input').value=p?.quantity??'';toggle(productModal,true); }
+    async function loadStaff() { const users=await api('/api/staff');$('#admin-staff-select').innerHTML=users.map(u=>`<option value="${esc(u.user_id)}">${esc(u.name)}${u.role==='manager'?' (Manager)':` (Counter ${esc(u.counter)})`}</option>`).join(''); }
+    async function preview(title,url) { try{const body=await api(url);$('#preview-title').textContent=title;$('#preview-body').textContent=typeof body==='string'?body:JSON.stringify(body,null,2);toggle(previewModal,true);}catch(e){notify(e.message);} }
+    async function boot() {
+      try { const {user}=await api('/api/session');setCurrent(user);await refresh();if(user.role==='manager')await loadStaff(); }
+      catch { setCurrent(null);state={...state,products:[],sales:[]};renderState();await openLogin(); }
+    }
+    $('#open-login-hero-btn').onclick=openLogin;$('#login-close-btn').onclick=()=>{if(currentUser)toggle(loginModal,false);};
+    $$('.pin-key').forEach(b=>b.onclick=()=>{const input=$('#login-pin-input');if(input.value.length<4)input.value+=b.dataset.key;});
+    $('#pin-back-btn').onclick=()=>$('#login-pin-input').value=$('#login-pin-input').value.slice(0,-1);$('#pin-clear-btn').onclick=()=>$('#login-pin-input').value='';
+    $('#login-pin-input').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();$('#login-submit-btn').click();}});
+    $('#login-submit-btn').onclick=async()=>{try{if(!/^\d{4}$/.test($('#login-pin-input').value))return notify('Enter a four-digit PIN');const user=await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:selectedStaffId,pin:$('#login-pin-input').value})});setCurrent(user.user);toggle(loginModal,false);await refresh();if(currentUser.role==='manager')await loadStaff();notify(`Signed in as ${currentUser.name}`);}catch(e){notify(e.message);}};
+    $('#logout-btn').onclick=async()=>{try{await api('/api/logout',{method:'POST'});}finally{setCurrent(null);await openLogin();}};
+    $('#pos-search').oninput=renderPos;$('#inv-search').oninput=renderInventory;
+    $('#category-filter').onchange=e=>{activeCategory=e.target.value;renderInventory();};
+    $('#open-add-product-btn').onclick=()=>openProduct();$('#product-modal-close').onclick=()=>toggle(productModal,false);
+    $('#product-form').onsubmit=async e=>{e.preventDefault();try{const item={product_id:$('#prod-id-input').value.trim(),name:$('#prod-name-input').value.trim(),category:$('#prod-cat-input').value.trim(),price:Number($('#prod-price-input').value),quantity:Number($('#prod-qty-input').value)};if(editingId){await api('/api/products/'+encodeURIComponent(editingId),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({price:item.price,quantity:item.quantity})});}else await api('/api/products',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item)});toggle(productModal,false);await refresh();notify(editingId?'Product updated':'Product added');}catch(err){notify(err.message);}};
+    $('#complete-sale-btn').onclick=async()=>{if(!cart.length)return notify('Add at least one item first');try{const result=await api('/api/sales',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer:{name:$('#cust-name').value.trim()||'Walk-in Customer',phone:$('#cust-phone').value.trim()||'--'},items:cart.map(i=>({product_id:i.product_id,quantity:i.quantity}))})});cart=[];await refresh();showReceipt(result.bill,result.counter);notify('Sale completed');}catch(e){notify(e.message);}};
+    $('#receipt-close').onclick=()=>toggle(receiptModal,false);$('#download-receipt-btn').onclick=()=>{if(activeBill)download('/api/receipts/'+encodeURIComponent(activeBill));};
+    $('#view-daily-report-btn').onclick=async()=>{const date=$('#daily-report-date').value||state.today;try{const report=await api(`/api/reports/daily?date=${encodeURIComponent(date)}`);const operators=report.sales.map(b=>`${b.bill_number}: ${state.sale_counters?.[b.bill_number]||'Counter not recorded'}`);$('#preview-title').textContent=`Daily Sales Report — ${date}`;$('#preview-body').textContent=JSON.stringify(report,null,2)+'\n\nBILLING COUNTERS\n'+(operators.length?operators.join('\n'):'No bills for this date.');toggle(previewModal,true);}catch(e){notify(e.message);}};
+    $('#download-daily-txt-btn').onclick=async()=>{const date=$('#daily-report-date').value||state.today;try{const [text,report]=await Promise.all([api(`/api/reports/daily.txt?date=${encodeURIComponent(date)}`),api(`/api/reports/daily?date=${encodeURIComponent(date)}`)]);const operators=report.sales.map(b=>`  ${b.bill_number} | Billed by: ${state.sale_counters?.[b.bill_number]||'Counter not recorded'}`).join('\n');const blob=new Blob([text+'\n\nBilling Counters:\n'+(operators||'  No bills for this date.')+'\n'],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`daily-${date}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}catch(e){notify(e.message);}};
+    $('#preview-summary-txt-btn').onclick=()=>preview('Summary Report', '/api/reports/summary');
+    $('#export-products-csv-btn').onclick=()=>download('/api/data/products.csv');$('#export-sales-json-btn').onclick=()=>download('/api/data/sales.json');
+    $('#preview-close').onclick=()=>toggle(previewModal,false);
+    $('#reset-pin-btn').onclick=async()=>{if(!/^\d{4}$/.test($('#admin-new-pin').value.trim()))return notify('PIN must be exactly four digits');try{await api('/api/staff/pin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:$('#admin-staff-select').value,pin:$('#admin-new-pin').value.trim()})});$('#admin-new-pin').value='';notify('Staff PIN updated');}catch(e){notify(e.message);}};
+    $('#open-reset-sales-btn').onclick=()=>toggle(resetModal,true);$('#cancel-reset-sales-btn').onclick=()=>toggle(resetModal,false);
+    $('#confirm-reset-sales-btn').onclick=async()=>{try{await api('/api/sales',{method:'DELETE'});toggle(resetModal,false);await refresh();notify('Sales history cleared');}catch(e){notify(e.message);}};
+    $('#open-cmd-btn').onclick=()=>toggle($('#cmd-modal'),true);$('#cmd-close-btn').onclick=()=>toggle($('#cmd-modal'),false);$$('.cmd-link').forEach(a=>a.onclick=()=>toggle($('#cmd-modal'),false));
+    $('#cmd-search').oninput=e=>{const q=e.target.value.toLowerCase();$$('.cmd-link').forEach(a=>toggle(a,a.textContent.toLowerCase().includes(q)));};
+    document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();toggle($('#cmd-modal'),true);$('#cmd-search').focus();}if(e.key==='Escape')[$('#cmd-modal'),loginModal,productModal,receiptModal,previewModal,resetModal].forEach(m=>toggle(m,false));});
+    // Keep the editorial reveal motion while hydrating all visible values from the API.
+    if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(x=>{if(x.isIntersecting){x.target.classList.add('is-visible');observer.unobserve(x.target);}}),{threshold:.08});$$('.reveal-section').forEach(x=>observer.observe(x));}
+    boot();
+  })();
+  </script>
+
+
+</body></html>

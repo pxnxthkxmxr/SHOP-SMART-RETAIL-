@@ -2,3 +2,7 @@ __pycache__/
 *.py[cod]
 data/sales.json
 .DS_Store
+reports/*
+!reports/.gitkeep
+data/.shopsmart.lock
+data/sale_requests.json

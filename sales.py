@@ -33,6 +33,8 @@ from pathlib import Path
 import re
 import tempfile
 from typing import Any, TypedDict
+
+import inventory
 import warnings
 
 # Paths resolved relative to this file (shopsmart/sales.py).
@@ -126,6 +128,10 @@ class SalesPersistenceError(SalesError, OSError):
 
 class InventorySyncError(SalesError, RuntimeError):
     """Raised when persisting updated inventory via ``inventory.py`` fails."""
+
+
+class SalesRollbackError(SalesError, OSError):
+    """Raised when a failed checkout cannot restore a previously written file."""
 
 
 def load_sales(path: str | Path | None = None) -> list[dict[str, Any]]:
@@ -505,16 +511,23 @@ def _atomic_write_bytes(path: Path, payload: bytes) -> None:
         raise SalesPersistenceError(f"Failed to write sales file {path}: {exc}") from exc
 
 
-def _restore_sales_file(sales_file: Path, previous_bytes: bytes | None) -> None:
-    """Best-effort rollback of ``sales_file`` after a downstream inventory save failure."""
+def _restore_file_snapshot(path: Path, previous_bytes: bytes | None, sale_number: str) -> None:
+    """Restore one checkout file or report the exact rollback failure."""
     try:
         if previous_bytes is None:
-            if sales_file.exists():
-                sales_file.unlink()
+            if path.exists():
+                path.unlink()
         else:
-            _atomic_write_bytes(sales_file, previous_bytes)
-    except OSError:
-        pass
+            _atomic_write_bytes(path, previous_bytes)
+    except OSError as exc:
+        raise SalesRollbackError(
+            f"Sale {sale_number} failed and rollback could not restore {path}: {exc}"
+        ) from exc
+
+
+def _restore_sales_file(sales_file: Path, previous_bytes: bytes | None, sale_number: str) -> None:
+    """Rollback sales.json, surfacing any error instead of hiding it."""
+    _restore_file_snapshot(sales_file, previous_bytes, sale_number)
 
 
 def _generate_bill_number(existing_sales: Sequence[Mapping[str, Any]], sale_date: date) -> str:
@@ -753,95 +766,94 @@ def complete_sale(
         InventorySyncError: If ``inventory.py`` persistence fails or lacks
             ``save_products(products)``.
     """
-    indexed_products = _validate_and_index_products(products)
     clean_customer = _validate_customer(customer)
-    clean_cart, line_totals = _validate_cart_items(cart)
+    clean_cart, _ = _validate_cart_items(cart)
+    requested_items = [
+        {"product_id": item["product_id"], "quantity": item["quantity"]}
+        for item in clean_cart
+    ]
 
-    # Revalidate every cart item against current inventory state and combine any duplicates.
-    deductions: dict[str, int] = {}
-    for item in clean_cart:
-        product_id = item["product_id"]
-        if product_id not in indexed_products:
-            raise ValidationError(f"Product {product_id!r} no longer exists in inventory.")
+    # The lock covers current inventory/sales reads, bill number allocation, and
+    # both writes. inventory.data_lock is also used by inventory and web routes.
+    with inventory.data_lock():
+        current_products = inventory.load_products()
+        current_index = _validate_and_index_products(current_products)
+        clean_cart = create_cart(current_products, requested_items)
 
-        product, current_unit_price_dec = indexed_products[product_id]
-        cart_unit_price_dec = _to_decimal(item["unit_price"], f"cart[{product_id}].unit_price")
-        if cart_unit_price_dec != current_unit_price_dec:
-            raise ValidationError(
-                f"Price changed for product {product_id!r}: "
-                f"cart has {cart_unit_price_dec}, inventory has {current_unit_price_dec}."
-            )
+        # Reject a cart built from a stale price/name; never silently bill it at
+        # an amount different from the cashier's displayed cart.
+        for item in clean_cart:
+            prior = next((old for old in _validate_cart_items(cart)[0]
+                          if old["product_id"] == item["product_id"]), None)
+            if prior is None:
+                continue
+            product, current_price = current_index[item["product_id"]]
+            if _to_decimal(prior["unit_price"], "cart.unit_price") != current_price:
+                raise ValidationError(f"Price changed for product {item['product_id']!r}; refresh the cart and retry.")
+            if prior["name"] != product["name"].strip():
+                raise ValidationError(f"Product details changed for {item['product_id']!r}; refresh the cart and retry.")
 
-        current_name = product["name"].strip()
-        if item["name"] != current_name:
-            raise ValidationError(
-                f"Name mismatch for product {product_id!r}: "
-                f"cart has {item['name']!r}, inventory has {current_name!r}."
-            )
+        clean_cart, line_totals = _validate_cart_items(clean_cart)
+        expected_subtotal = _round_money(sum(line_totals, Decimal("0.00")))
+        clean_bill = _validate_bill_details(bill_details, expected_subtotal)
+        _, expected_discount, expected_tax, expected_total = _compute_bill_decimals(
+            expected_subtotal,
+            _validate_rate(DISCOUNT_RATE, "DISCOUNT_RATE"),
+            _validate_rate(TAX_RATE, "TAX_RATE"),
+        )
+        expected_components = {
+            "discount": expected_discount,
+            "tax": expected_tax,
+            "total": expected_total,
+        }
+        for key, expected in expected_components.items():
+            if _to_decimal(clean_bill[key], f"bill_details.{key}") != expected:
+                raise ValidationError(f"bill_details.{key} must match the shared discount/tax rule ({expected}).")
 
-        deductions[product_id] = deductions.get(product_id, 0) + item["quantity"]
+        deductions = {item["product_id"]: item["quantity"] for item in clean_cart}
+        existing_sales, previous_sales_bytes = _load_existing_sales(SALES_FILE)
+        today = date.today()
+        bill_number = _generate_bill_number(existing_sales, today)
+        sale: Sale = {
+            "bill_number": bill_number,
+            "date": today.isoformat(),
+            "customer": clean_customer,
+            "items": clean_cart,
+            "subtotal": clean_bill["subtotal"],
+            "discount": clean_bill["discount"],
+            "tax": clean_bill["tax"],
+            "total": clean_bill["total"],
+        }
+        updated_products: list[Product] = []
+        for product in current_products:
+            product_copy: Product = dict(product)  # type: ignore[assignment]
+            if product_copy["product_id"] in deductions:
+                product_copy["quantity"] -= deductions[product_copy["product_id"]]
+            updated_products.append(product_copy)
 
-    for product_id, qty_to_deduct in deductions.items():
-        product, _ = indexed_products[product_id]
-        if qty_to_deduct > product["quantity"]:
-            raise ValidationError(
-                f"Insufficient stock at checkout for product {product_id!r}: "
-                f"requested {qty_to_deduct}, available {product['quantity']}."
-            )
+        previous_products_bytes = inventory.PRODUCTS_FILE.read_bytes()
+        _atomic_write_bytes(
+            SALES_FILE,
+            json.dumps([*existing_sales, sale], indent=2, ensure_ascii=False).encode("utf-8"),
+        )
+        try:
+            _persist_inventory_updates(updated_products)
+        except Exception as inventory_exc:
+            try:
+                _restore_file_snapshot(inventory.PRODUCTS_FILE, previous_products_bytes, bill_number)
+                _restore_sales_file(SALES_FILE, previous_sales_bytes, bill_number)
+            except SalesRollbackError as rollback_exc:
+                raise rollback_exc from inventory_exc
+            raise
 
-    expected_subtotal = _round_money(sum(line_totals, Decimal("0.00")))
-    clean_bill = _validate_bill_details(bill_details, expected_subtotal)
-
-    existing_sales, previous_bytes = _load_existing_sales(SALES_FILE)
-    today = date.today()
-    bill_number = _generate_bill_number(existing_sales, today)
-
-    sale: Sale = {
-        "bill_number": bill_number,
-        "date": today.isoformat(),
-        "customer": clean_customer,
-        "items": clean_cart,
-        "subtotal": clean_bill["subtotal"],
-        "discount": clean_bill["discount"],
-        "tax": clean_bill["tax"],
-        "total": clean_bill["total"],
-    }
-
-    # Prepare updated products copy before touching disk or mutating inputs.
-    updated_products: list[Product] = []
-    for product in products:
-        product_copy: Product = dict(product)  # type: ignore[assignment]
-        pid = product_copy["product_id"].strip()
-        if pid in deductions:
-            product_copy["quantity"] = product_copy["quantity"] - deductions[pid]
-        updated_products.append(product_copy)
-
-    updated_sales = [*existing_sales, sale]
-    payload = json.dumps(updated_sales, indent=2, ensure_ascii=False).encode("utf-8")
-
-    # 1. Persist transaction record atomically.
-    _atomic_write_bytes(SALES_FILE, payload)
-
-    # 2. Coordinate persistent inventory update; roll back sales.json on failure.
-    try:
-        _persist_inventory_updates(updated_products)
-    except Exception:
-        _restore_sales_file(SALES_FILE, previous_bytes)
-        raise
-
-    # 3. Mutate in-memory inventory only after all persistence succeeds.
-    for product in products:
-        pid = product["product_id"].strip()
-        if pid in deductions:
-            product["quantity"] = product["quantity"] - deductions[pid]
-
-    return {
-        "bill_number": sale["bill_number"],
-        "date": sale["date"],
-        "customer": dict(sale["customer"]),  # type: ignore[typeddict-item]
-        "items": [dict(item) for item in sale["items"]],  # type: ignore[misc]
-        "subtotal": sale["subtotal"],
-        "discount": sale["discount"],
-        "tax": sale["tax"],
-        "total": sale["total"],
-    }
+        products[:] = updated_products
+        return {
+            "bill_number": sale["bill_number"],
+            "date": sale["date"],
+            "customer": dict(sale["customer"]),  # type: ignore[typeddict-item]
+            "items": [dict(item) for item in sale["items"]],  # type: ignore[misc]
+            "subtotal": sale["subtotal"],
+            "discount": sale["discount"],
+            "tax": sale["tax"],
+            "total": sale["total"],
+        }
